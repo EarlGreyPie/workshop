@@ -1,0 +1,359 @@
+---
+/*
+ * 공방 공통 틀: 위 줄(사이트 이름 · 언어 · 밝기) + 왼쪽 차례(있을 때) + 본문 + 아랫줄.
+ * 모양은 공통 UI 규격 2판(tokens.css)의 "모던 미니멀"을 따르고, 읽는 쪽 숫자는 site.css의 문서형 값을 쓴다.
+ */
+import '../styles/tokens.css';
+import '../styles/site.css';
+import Icon from '../components/Icon.astro';
+import {
+  COMMON,
+  LANGS,
+  LANG_NAMES,
+  LANG_STORAGE_KEY,
+  PROGRAM_NAMES,
+  REPO_URL,
+  THEME_STORAGE_KEY,
+  type Lang,
+} from '../i18n/langs';
+import regular from 'pretendard-gov/dist/web/static/woff2-subset/PretendardGOV-Regular.subset.woff2?url';
+import medium from 'pretendard-gov/dist/web/static/woff2-subset/PretendardGOV-Medium.subset.woff2?url';
+import semibold from 'pretendard-gov/dist/web/static/woff2-subset/PretendardGOV-SemiBold.subset.woff2?url';
+
+export type Accent = 'none' | 'mobicat' | 'binote' | 'basicScriptor';
+export interface TocItem {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  /** 이 쪽 글의 언어 */
+  lang: Lang;
+  title: string;
+  description: string;
+  accent?: Accent;
+  /** 왼쪽 차례에 걸 이 쪽 안의 제목들. 없으면 차례 칸을 두지 않는다. */
+  toc?: TocItem[];
+  /** 언어마다 이 쪽에 해당하는 주소. 한국어만 있는 쪽은 모두 같은 주소를 준다. */
+  langUrls: Record<Lang, string>;
+  /** 한국어만 있는 쪽이면 true. 다른 언어를 고른 사람에게 그 언어로 한 줄 알린다. */
+  koreanOnly?: boolean;
+  /** 대문처럼 카드를 넓게 펴는 쪽 */
+  wide?: boolean;
+  /** 대문처럼 맨 위에 그림 칸(slot "hero")을 깔고 위 줄을 그 위에 얹는 쪽 */
+  hero?: boolean;
+}
+
+const { lang, title, description, accent = 'none', toc, langUrls, koreanOnly = false, wide = false, hero = false } = Astro.props;
+const t = COMMON[lang];
+const hasToc = toc !== undefined && toc.length > 0;
+const site = Astro.site ?? new URL('https://earlgreypie.pages.dev/');
+const canonical = new URL(Astro.url.pathname, site).href;
+const pageTitle = title === t.siteName ? title : `${title} · ${t.siteName}`;
+
+const fontFaces = [
+  [400, regular],
+  [500, medium],
+  [600, semibold],
+]
+  .map(
+    ([weight, url]) =>
+      `@font-face{font-family:"Pretendard GOV";font-weight:${weight};font-display:swap;src:local("Pretendard GOV"),url("${url}") format("woff2");}`,
+  )
+  .join('');
+
+const programLinks = [
+  { key: 'mobicat', href: '/mobicat/ko/', name: PROGRAM_NAMES.mobicat[lang] },
+  { key: 'binote', href: `/binote/${lang}/`, name: PROGRAM_NAMES.binote[lang] },
+  { key: 'basicScriptor', href: '/basic-scriptor/ko/', name: PROGRAM_NAMES.basicScriptor[lang] },
+] as const;
+
+// "한국어만 있습니다" 알림은 고른 언어로 보여야 하므로 언어마다 문구를 넘긴다.
+const koreanOnlyMessages = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].koreanOnly]));
+const homeLabels = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].home]));
+---
+<!doctype html>
+<html
+  lang={lang}
+  data-theme="modern-minimal-light"
+  data-density="compact"
+  data-accent={accent}
+  data-korean-only={koreanOnly ? 'true' : undefined}
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {
+      !koreanOnly &&
+        LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(langUrls[l], site).href} />)
+    }
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <script is:inline define:vars={{ themeKey: THEME_STORAGE_KEY }}>
+      // 그리기 전에 밝기와 밀도를 정해 깜빡임을 막는다.
+      (function () {
+        var root = document.documentElement;
+        var choice = 'system';
+        try {
+          choice = localStorage.getItem(themeKey) || 'system';
+        } catch (e) {}
+        var dark =
+          choice === 'dark' || (choice === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        root.dataset.theme = dark ? 'modern-minimal-dark' : 'modern-minimal-light';
+        root.dataset.themeChoice = choice;
+        if (matchMedia('(pointer: coarse)').matches) root.dataset.density = 'roomy';
+      })();
+    </script>
+    <style set:html={fontFaces}></style>
+  </head>
+  <body class:list={['page', { 'has-toc': hasToc, wide, 'has-hero': hero }]}>
+    <a class="skip-link" href="#main">{t.skipToContent}</a>
+    <header class="topbar">
+      {
+        hasToc && (
+          <button
+            class="icon-button toc-toggle"
+            type="button"
+            aria-controls="toc"
+            aria-expanded="false"
+            aria-label={t.menu}
+            data-label-open={t.menu}
+            data-label-close={t.closeMenu}
+          >
+            <Icon name="menu" />
+          </button>
+        )
+      }
+      <a class="site-name" href={`/${lang}/`} data-home-link>{t.siteName}</a>
+      <div class="topbar-tools">
+        <label class="lang-picker">
+          <span class="visually-hidden">{t.language}</span>
+          <Icon name="languages" />
+          <select data-lang-select aria-label={t.language}>
+            {
+              LANGS.map((l) => (
+                <option value={l} data-url={langUrls[l]} selected={l === lang}>
+                  {LANG_NAMES[l]}
+                </option>
+              ))
+            }
+          </select>
+        </label>
+        <button
+          class="icon-button theme-toggle"
+          type="button"
+          data-theme-toggle
+          data-label-system={`${t.theme}: ${t.themeSystem}`}
+          data-label-light={`${t.theme}: ${t.themeLight}`}
+          data-label-dark={`${t.theme}: ${t.themeDark}`}
+          aria-label={`${t.theme}: ${t.themeSystem}`}
+          title={`${t.theme}: ${t.themeSystem}`}
+        >
+          <span class="theme-icon theme-icon-system"><Icon name="sun-moon" /></span>
+          <span class="theme-icon theme-icon-light"><Icon name="sun" /></span>
+          <span class="theme-icon theme-icon-dark"><Icon name="moon" /></span>
+        </button>
+      </div>
+    </header>
+    {hero && <slot name="hero" />}
+
+    <div class="shell">
+      {
+        hasToc && (
+          <>
+            <nav class="toc" id="toc" aria-label={t.onThisPage}>
+              <p class="toc-label">{t.programs}</p>
+              <ul class="toc-programs">
+                {programLinks.map((p) => (
+                  <li>
+                    <a
+                      href={p.href}
+                      class:list={['toc-program', { current: p.key === accent }]}
+                      aria-current={p.key === accent ? 'page' : undefined}
+                    >
+                      <span class={`dot dot-${p.key}`} aria-hidden="true" />
+                      {p.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p class="toc-label">{t.onThisPage}</p>
+              <ul class="toc-sections">
+                {toc.map((item) => (
+                  <li>
+                    <a href={`#${item.id}`}>{item.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div class="toc-scrim" data-toc-scrim hidden />
+          </>
+        )
+      }
+      <main id="main" class="content">
+        {
+          koreanOnly && (
+            <p class="notice korean-only-notice" data-korean-only-notice hidden>
+              <span data-korean-only-text />
+              <a href="/" data-korean-only-home />
+            </p>
+          )
+        }
+        <slot />
+      </main>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <p>{t.footerNotice} {t.footerGame}</p>
+        <p>
+          {t.footerMadeBy}{' · '}<a href={REPO_URL}>{t.footerSource}</a>{' · '}<a href="/licenses/third-party.txt">{t.footerLicenses}</a>
+        </p>
+        <p class="footer-langs" lang="">
+          {
+            LANGS.map((l, i) => (
+              <>
+                {i > 0 && ' · '}
+                {l === lang ? (
+                  <span aria-current="true">{LANG_NAMES[l]}</span>
+                ) : (
+                  <a href={langUrls[l]} hreflang={l} lang={l} data-lang-link={l}>
+                    {LANG_NAMES[l]}
+                  </a>
+                )}
+              </>
+            ))
+          }
+        </p>
+      </div>
+    </footer>
+
+    <script
+      is:inline
+      define:vars={{
+        langKey: LANG_STORAGE_KEY,
+        themeKey: THEME_STORAGE_KEY,
+        pageLang: lang,
+        koreanOnly,
+        koreanOnlyMessages,
+        homeLabels,
+      }}
+    >
+      (function () {
+        var root = document.documentElement;
+        function store(key, value) {
+          try {
+            localStorage.setItem(key, value);
+          } catch (e) {}
+        }
+        function load(key) {
+          try {
+            return localStorage.getItem(key);
+          } catch (e) {
+            return null;
+          }
+        }
+
+        // 언어: 여러 언어가 있는 쪽은 그 쪽 언어를 기억한다. 한국어만 있는 쪽은 기억된 언어를 그대로 둔다.
+        if (!koreanOnly) store(langKey, pageLang);
+        var chosen = load(langKey) || pageLang;
+
+        var select = document.querySelector('[data-lang-select]');
+        if (select) {
+          if (koreanOnly && koreanOnlyMessages[chosen] !== undefined) select.value = chosen;
+          select.addEventListener('change', function () {
+            var option = select.options[select.selectedIndex];
+            store(langKey, select.value);
+            var url = option.getAttribute('data-url');
+            if (url === location.pathname) location.reload();
+            else location.href = url;
+          });
+        }
+        document.querySelectorAll('[data-lang-link]').forEach(function (link) {
+          link.addEventListener('click', function () {
+            store(langKey, link.getAttribute('data-lang-link'));
+          });
+        });
+
+        // 한국어만 있는 쪽: 고른 언어로 한 줄 알리고, 사이트 이름은 그 언어의 대문으로 잇는다.
+        if (koreanOnly && chosen !== 'ko' && koreanOnlyMessages[chosen]) {
+          var notice = document.querySelector('[data-korean-only-notice]');
+          if (notice) {
+            notice.querySelector('[data-korean-only-text]').textContent = koreanOnlyMessages[chosen] + ' ';
+            var home = notice.querySelector('[data-korean-only-home]');
+            home.textContent = homeLabels[chosen];
+            home.setAttribute('href', '/' + chosen + '/');
+            home.setAttribute('lang', chosen);
+            notice.setAttribute('lang', chosen);
+            notice.hidden = false;
+          }
+          var homeLink = document.querySelector('[data-home-link]');
+          if (homeLink) homeLink.setAttribute('href', '/' + chosen + '/');
+        }
+
+        // 밝기: 시스템 따라 → 밝게 → 어둡게 차례로 바뀐다.
+        var toggle = document.querySelector('[data-theme-toggle]');
+        var media = matchMedia('(prefers-color-scheme: dark)');
+        function apply(choice) {
+          var dark = choice === 'dark' || (choice === 'system' && media.matches);
+          root.dataset.theme = dark ? 'modern-minimal-dark' : 'modern-minimal-light';
+          root.dataset.themeChoice = choice;
+          if (toggle) {
+            var label = toggle.getAttribute('data-label-' + choice);
+            toggle.setAttribute('aria-label', label);
+            toggle.setAttribute('title', label);
+          }
+        }
+        apply(load(themeKey) || 'system');
+        if (toggle) {
+          toggle.addEventListener('click', function () {
+            var order = ['system', 'light', 'dark'];
+            var next = order[(order.indexOf(root.dataset.themeChoice) + 1) % order.length];
+            store(themeKey, next);
+            apply(next);
+          });
+        }
+        media.addEventListener('change', function () {
+          if (root.dataset.themeChoice === 'system') apply('system');
+        });
+
+        // 좁은 화면의 차례 서랍
+        var tocToggle = document.querySelector('.toc-toggle');
+        var scrim = document.querySelector('[data-toc-scrim]');
+        function setDrawer(open) {
+          document.body.classList.toggle('toc-open', open);
+          if (tocToggle) {
+            tocToggle.setAttribute('aria-expanded', String(open));
+            tocToggle.setAttribute(
+              'aria-label',
+              tocToggle.getAttribute(open ? 'data-label-close' : 'data-label-open'),
+            );
+          }
+          if (scrim) scrim.hidden = !open;
+        }
+        if (tocToggle) {
+          tocToggle.addEventListener('click', function () {
+            setDrawer(!document.body.classList.contains('toc-open'));
+          });
+          if (scrim) scrim.addEventListener('click', function () { setDrawer(false); });
+          document.querySelectorAll('.toc a').forEach(function (a) {
+            a.addEventListener('click', function () { setDrawer(false); });
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && document.body.classList.contains('toc-open')) {
+              setDrawer(false);
+              tocToggle.focus();
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

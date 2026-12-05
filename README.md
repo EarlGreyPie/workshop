@@ -1,2 +1,76 @@
-# workshop
-earlgreypie 공방 페이지
+# EarlGreyPie 공방
+
+모비캣 · 바이노트 · 베이직 스크립터를 소개하고 가이드를 모아 두는 사이트입니다.
+
+**주소: [earlgreypie.pages.dev](https://earlgreypie.pages.dev)**
+
+넥슨·데브캣과 무관한 비공식 사용자 제작 도구입니다. 만든 사람 EarlGreyPie.
+
+## 쪽 구조
+
+| 주소 | 내용 |
+| --- | --- |
+| `/` | 기억된 언어, 없으면 브라우저 언어의 대문으로 보냄 |
+| `/{언어}/` | 대문 (ko, en, ja, zh-TW, zh-Hans) |
+| `/binote/{언어}/` | 바이노트 소개 (5개 언어). 앱은 `binote.pages.dev`에 그대로 두고 링크만 건다 |
+| `/mobicat/ko/` | 모비캣 소개 (한국어). 설치 파일은 올리지 않고 배포 페이지로 잇는다 |
+| `/basic-scriptor/ko/` | 베이직 스크립터 "준비 중" |
+
+어떤 프로그램에 그 언어 쪽이 없으면 한국어 쪽을 보여 주고, 고른 언어로 "이 쪽은 한국어만 있습니다" 한 줄을 띄운다.
+
+## 폴더와 맡는 곳
+
+| 경로 | 내용 | 맡는 곳 |
+| --- | --- | --- |
+| `src/layouts/`, `src/styles/`, `src/components/` | 공통 틀 (위 줄, 왼쪽 차례, 아랫줄) | 바이노트 프로젝트 |
+| `src/pages/[lang]/`, `src/i18n/hub.ts`, `src/data/hero.json` | 대문 | 바이노트 프로젝트 |
+| `src/pages/binote/`, `src/i18n/binote.ts`, `public/binote/` | 바이노트 | 바이노트 프로젝트 |
+| `src/pages/mobicat/`, `public/mobicat/` | 모비캣 | 모비캣 프로젝트 |
+| `src/pages/basic-scriptor/` | 베이직 스크립터 | 베이직 스크립터가 공개될 때 |
+
+프로그램마다 자기 폴더만 고친다. 모양은 공통 UI 규격 2판을 따른다. `src/styles/tokens.css`는 모비캣에서 받은 파일을 그대로 복사한 것이라 직접 고치지 않는다.
+
+## 대문 그림
+
+대문 맨 위 소개 칸에만 그림을 깐다. 그림은 `public/hero/{이름}-{폭}.webp`(WebP, 두 벌)로 넣고, `src/data/hero.json`에 적는다.
+
+- `images`: 그림마다 폭 목록, 초점 자리(`focus` 큰 화면, `focusPhone` 폰, 가로·세로 %), 글 놓는 쪽(`copySide`: `left` 또는 `right`).
+- `months`: 달(1-12)마다 쓸 그림 이름. 3-5월 봄, 6-8월 여름, 9-11월 가을, 12-2월 겨울. 아직 없는 철은 가을 그림으로 채워 두었으니, 그림이 생기면 그 달들의 이름만 바꾼다.
+- 고르는 때는 방문한 사람 기기의 오늘 달이다. 스크립트가 꺼져 있으면 `default` 그림이 보인다.
+
+## 가이드 올리기
+
+| 종류 | 올리는 곳 | 비고 |
+| --- | --- | --- |
+| HTML 가이드 | `public/{프로그램}/tour/` | 그대로 실린다 |
+| HTML 슬라이드 | `public/{프로그램}/decks/{이름}/index.html` | 그대로 실린다. PPT는 HTML로 바꿔 올린다 |
+| 글 가이드 | (2단계에서 `content/`에 마크다운으로) | 바이노트 가이드북은 공개 저장소의 릴리스 태그에서 가져온다 |
+
+파일 하나는 25MiB를 넘을 수 없다(Cloudflare Pages).
+
+## 공개 쪽 점검
+
+- 만든 사람 표기는 "EarlGreyPie"만 쓴다.
+- 다른 사람이 만든 사운드팩의 이름·링크와 `.dls` · `.sf2` 파일은 넣지 않는다.
+- 게임 화면 사진에는 다른 사람 캐릭터 이름·작곡가 이름이 보이지 않게 한다.
+- 설치 파일(모비캣 exe 등)은 올리지 않고 배포 페이지로 잇는다.
+- 방문 기록 수집 도구는 넣지 않는다.
+
+## 만들기
+
+Node 22.23.4 이상, pnpm 10.28.0.
+
+```sh
+pnpm install
+pnpm dev      # http://localhost:4321
+pnpm build    # 배포용 빌드 (dist)
+```
+
+GitHub Actions는 쓰지 않는다. 빌드와 PR 미리 보기는 Cloudflare Pages가 맡는다(빌드 명령 `pnpm build`, 결과 폴더 `dist`, 제품 가지 `main`).
+
+## 라이선스
+
+- 사이트 틀 코드: [MIT](LICENSE).
+- 가이드 글과 그림: © EarlGreyPie. 각 프로그램의 이용 안내를 따른다. 대문 그림도 EarlGreyPie 것이다.
+- 바이노트 소개 글은 바이노트 저장소(GPL-3.0-only)의 README에서 옮겼다.
+- 글꼴 Pretendard GOV(OFL 1.1), 아이콘 Lucide(ISC): [`public/licenses/third-party.txt`](public/licenses/third-party.txt).

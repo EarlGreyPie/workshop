@@ -1,0 +1,26 @@
+{
+  "default": "autumn-rain-rail",
+  "images": {
+    "autumn-rain-rail": {
+      "season": "가을",
+      "widths": [960, 1672],
+      "focus": { "x": 50, "y": 66 },
+      "focusPhone": { "x": 50, "y": 40 },
+      "copySide": "left"
+    }
+  },
+  "months": {
+    "1": "autumn-rain-rail",
+    "2": "autumn-rain-rail",
+    "3": "autumn-rain-rail",
+    "4": "autumn-rain-rail",
+    "5": "autumn-rain-rail",
+    "6": "autumn-rain-rail",
+    "7": "autumn-rain-rail",
+    "8": "autumn-rain-rail",
+    "9": "autumn-rain-rail",
+    "10": "autumn-rain-rail",
+    "11": "autumn-rain-rail",
+    "12": "autumn-rain-rail"
+  }
+}
