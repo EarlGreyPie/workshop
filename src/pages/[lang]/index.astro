@@ -2,7 +2,7 @@
 /* 대문: 세 프로그램 칸. 언어마다 한 쪽. */
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
-import { COMMON, LANGS, PROGRAM_NAMES, type Lang } from '../../i18n/langs';
+import { COMMON, LANGS, PROGRAM_NAMES, YOUTUBE_URL, type Lang } from '../../i18n/langs';
 import { HUB } from '../../i18n/hub';
 import { BINOTE, MOBICAT } from '../../i18n/links';
 import hero from '../../data/hero.json';
@@ -108,4 +108,12 @@ const langUrls = Object.fromEntries(LANGS.map((l) => [l, `/${l}/`])) as Record<L
       </section>
     </li>
   </ul>
+  <section class="video-card" aria-labelledby="video-title">
+    <span class="video-icon" aria-hidden="true"><Icon name="square-play" size={20} /></span>
+    <div class="video-text">
+      <h2 class="card-title" id="video-title">{h.video.title}</h2>
+      <p>{h.video.line}</p>
+    </div>
+    <a class="button" href={YOUTUBE_URL}>{h.video.button}<Icon name="arrow-up-right" size={16} /></a>
+  </section>
 </Base>

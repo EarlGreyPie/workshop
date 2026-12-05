@@ -531,6 +531,9 @@ body.wide .content {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.content .cards {
+  padding: 0;
+}
 .content .cards li + li {
   margin-top: 0;
 }
@@ -872,5 +875,46 @@ body.wide .content {
 @keyframes workshop-fade-in {
   from {
     opacity: 0;
+  }
+}
+
+/* 대문 연주 영상 칸 (설계 2-3-3): 세 칸 바로 아래 넓은 칸 하나. 폰에서는 세로로 쌓는다. */
+.video-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+  padding: var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--bg-panel);
+  box-shadow: var(--elevation-1);
+}
+.video-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--control-large);
+  height: var(--control-large);
+  border-radius: var(--radius-control);
+  background: var(--bg-active);
+  color: var(--text-secondary);
+}
+.video-text {
+  flex: 1;
+  min-width: 0;
+}
+.video-text p {
+  margin: var(--space-1) 0 0;
+  font: var(--doc-small);
+  color: var(--text-secondary);
+}
+:root:lang(ko) .video-text p {
+  word-break: keep-all;
+}
+@media (max-width: 599px) {
+  .video-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
   }
 }
