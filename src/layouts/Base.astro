@@ -113,6 +113,24 @@ const homeLabels = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].home]));
         root.dataset.themeChoice = choice;
         if (matchMedia('(pointer: coarse)').matches) root.dataset.density = 'roomy';
       })();
+      // 쪽 넘김 효과: 색 판(회색 ↔ 아이보리)이 바뀌는 이동이면 닦아 내기, 같은 판이면 겹쳐 바뀜(site.css).
+      (function () {
+        var key = 'workshop-surface';
+        window.addEventListener('pageswap', function () {
+          try {
+            sessionStorage.setItem(key, document.documentElement.dataset.surface || '');
+          } catch (e) {}
+        });
+        window.addEventListener('pagereveal', function (e) {
+          if (!e.viewTransition) return;
+          var before = null;
+          try {
+            before = sessionStorage.getItem(key);
+          } catch (err) {}
+          var now = document.documentElement.dataset.surface || '';
+          if (before && before !== now && e.viewTransition.types) e.viewTransition.types.add('wipe');
+        });
+      })();
     </script>
     <style set:html={fontFaces}></style>
   </head>
