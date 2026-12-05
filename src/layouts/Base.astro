@@ -12,7 +12,6 @@ import {
   LANG_NAMES,
   LANG_STORAGE_KEY,
   PROGRAM_NAMES,
-  REPO_URL,
   YOUTUBE_URL,
   THEME_STORAGE_KEY,
   type Lang,
@@ -20,6 +19,10 @@ import {
 import regular from 'pretendard-gov/dist/web/static/woff2-subset/PretendardGOV-Regular.subset.woff2?url';
 import medium from 'pretendard-gov/dist/web/static/woff2-subset/PretendardGOV-Medium.subset.woff2?url';
 import semibold from 'pretendard-gov/dist/web/static/woff2-subset/PretendardGOV-SemiBold.subset.woff2?url';
+// 일본어·중국어 글꼴은 그 언어 쪽에서만 불러온다(한국어 쪽은 받지 않음).
+import jaFonts from '../styles/fonts/ja.css?url';
+import zhTwFonts from '../styles/fonts/zh-tw.css?url';
+import zhHansFonts from '../styles/fonts/zh-hans.css?url';
 
 export type Accent = 'none' | 'mobicat' | 'binote' | 'basicScriptor';
 export interface TocItem {
@@ -53,6 +56,9 @@ const hasToc = toc !== undefined && toc.length > 0;
 const site = Astro.site ?? new URL('https://earlgreypie.pages.dev/');
 const canonical = new URL(Astro.url.pathname, site).href;
 const pageTitle = title === t.siteName ? title : `${title} · ${t.siteName}`;
+
+const langFonts: Partial<Record<Lang, string>> = { ja: jaFonts, 'zh-TW': zhTwFonts, 'zh-Hans': zhHansFonts };
+const langFontsUrl = langFonts[lang];
 
 const fontFaces = [
   [400, regular],
@@ -147,6 +153,7 @@ const homeLabels = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].home]));
       })();
     </script>
     <style set:html={fontFaces}></style>
+    {langFontsUrl && <link rel="stylesheet" href={langFontsUrl} />}
   </head>
   <body class:list={['page', { 'has-toc': hasToc, wide, 'has-hero': hero }]}>
     <a class="skip-link" href="#main">{t.skipToContent}</a>
@@ -249,7 +256,7 @@ const homeLabels = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].home]));
       <div class="footer-inner">
         <p>{t.footerNotice} {t.footerGame}</p>
         <p>
-          {t.footerMadeBy}{' · '}<a href={REPO_URL}>{t.footerSource}</a>{' · '}<a href={YOUTUBE_URL}>YouTube</a>{' · '}<a href="/licenses/third-party.txt">{t.footerLicenses}</a>
+          {t.footerMadeBy}{' · '}<a href={YOUTUBE_URL}>YouTube</a>{' · '}<a href="/licenses/third-party.txt">{t.footerLicenses}</a>
         </p>
         <p class="footer-langs" lang="">
           {

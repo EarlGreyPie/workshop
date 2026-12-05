@@ -73,4 +73,4 @@ GitHub Actions는 쓰지 않는다. 빌드와 PR 미리 보기는 Cloudflare Pag
 - 사이트 틀 코드: [MIT](LICENSE).
 - 가이드 글과 그림: © EarlGreyPie. 각 프로그램의 이용 안내를 따른다. 대문 그림도 EarlGreyPie 것이다.
 - 바이노트 소개 글은 바이노트 저장소(GPL-3.0-only)의 README에서 옮겼다.
-- 글꼴 Pretendard GOV(OFL 1.1), 아이콘 Lucide(ISC): [`public/licenses/third-party.txt`](public/licenses/third-party.txt).
+- 글꼴 Pretendard GOV · Pretendard JP(일본어) · Noto Sans TC/SC(중국어) (모두 OFL 1.1), 아이콘 Lucide(ISC): [`public/licenses/third-party.txt`](public/licenses/third-party.txt).

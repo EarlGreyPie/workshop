@@ -3,6 +3,10 @@ EarlGreyPie 공방에 들어 있는 글꼴·아이콘과 라이선스
 1. Pretendard GOV 1.3.9 (https://github.com/orioncactus/pretendard) - SIL Open Font License 1.1
    서브셋 woff2(Regular, Medium, SemiBold)를 그대로 싣습니다.
 2. Lucide 아이콘 (lucide-static 1.87.0, https://lucide.dev) - ISC License
+3. Pretendard JP 1.3.9 (https://github.com/orioncactus/pretendard) - SIL Open Font License 1.1
+   일본어 쪽에서만, 유니코드 조각 woff2/woff(Regular, Medium, SemiBold)를 그대로 싣습니다.
+4. Noto Sans TC / Noto Sans SC (@fontsource 5.3.1, https://fonts.google.com/noto) - SIL Open Font License 1.1
+   중국어 쪽에서만, 유니코드 조각 woff2/woff(400, 500, 600)를 그대로 싣습니다.
 
 ================================================================
 Pretendard 라이선스 원문
@@ -101,6 +105,17 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+================================================================
+Pretendard JP 저작권 표시 (라이선스 원문은 위 SIL Open Font License 1.1과 같음)
+================================================================
+Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name Pretendard JP.
+
+================================================================
+Noto Sans TC / Noto Sans SC 저작권 표시 (라이선스 원문은 위 SIL Open Font License 1.1과 같음)
+================================================================
+Copyright: Google Inc. (Noto 글꼴 묶음의 LICENSE 머리말 그대로)
 
 ================================================================
 Lucide 라이선스 원문

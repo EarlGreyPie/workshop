@@ -19,7 +19,6 @@ export const LANG_NAMES: Record<Lang, string> = {
 export const LANG_STORAGE_KEY = 'workshop-lang';
 export const THEME_STORAGE_KEY = 'workshop-theme';
 
-export const REPO_URL = 'https://github.com/EarlGreyPie/workshop';
 /** 연주 영상 채널(EarlGreyPie 확정 2026-12-05, 설계 2-3-3). 대문의 "ALPEN 유튜브" 칸과 아랫줄 "YouTube" 링크가 이 주소로 간다. */
 export const YOUTUBE_URL = 'https://www.youtube.com/@alpenlark';
 
@@ -40,7 +39,6 @@ interface Common {
   footerNotice: string;
   footerGame: string;
   footerMadeBy: string;
-  footerSource: string;
   footerLicenses: string;
   koreanOnly: string;
   skipToContent: string;
@@ -65,7 +63,6 @@ export const COMMON: Record<Lang, Common> = {
     footerNotice: '넥슨·데브캣과 무관한 비공식 사용자 제작 도구입니다.',
     footerGame: '마비노기 모바일 © NEXON',
     footerMadeBy: '만든 사람 EarlGreyPie',
-    footerSource: '사이트 원본',
     footerLicenses: '글꼴·아이콘 라이선스',
     koreanOnly: '',
     skipToContent: '본문으로 건너뛰기',
@@ -88,7 +85,6 @@ export const COMMON: Record<Lang, Common> = {
     footerNotice: 'Unofficial fan-made tools. Not related to Nexon or devCAT.',
     footerGame: 'Mabinogi Mobile © NEXON',
     footerMadeBy: 'Made by EarlGreyPie',
-    footerSource: 'Site source',
     footerLicenses: 'Font and icon licenses',
     koreanOnly: 'This page is available in Korean only.',
     skipToContent: 'Skip to content',
@@ -111,7 +107,6 @@ export const COMMON: Record<Lang, Common> = {
     footerNotice: 'ネクソン・デブキャットとは関係のない、非公式のユーザー制作ツールです。',
     footerGame: 'マビノギモバイル © NEXON',
     footerMadeBy: '制作 EarlGreyPie',
-    footerSource: 'サイトのソース',
     footerLicenses: 'フォント・アイコンのライセンス',
     koreanOnly: 'このページは韓国語のみです。',
     skipToContent: '本文へスキップ',
@@ -134,7 +129,6 @@ export const COMMON: Record<Lang, Common> = {
     footerNotice: '與 Nexon、devCAT 無關的非官方使用者自製工具。',
     footerGame: '瑪奇 Mobile © NEXON',
     footerMadeBy: '製作 EarlGreyPie',
-    footerSource: '網站原始碼',
     footerLicenses: '字型與圖示授權',
     koreanOnly: '此頁面僅提供韓文版。',
     skipToContent: '跳到內文',
@@ -157,7 +151,6 @@ export const COMMON: Record<Lang, Common> = {
     footerNotice: '与 Nexon、devCAT 无关的非官方用户自制工具。',
     footerGame: '玛奇 Mobile © NEXON',
     footerMadeBy: '制作 EarlGreyPie',
-    footerSource: '网站源代码',
     footerLicenses: '字体与图标许可',
     koreanOnly: '此页面仅提供韩文版。',
     skipToContent: '跳到正文',

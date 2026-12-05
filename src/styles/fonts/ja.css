@@ -1,0 +1,4 @@
+/* 일본어 쪽만 불러오는 글꼴: Pretendard JP(유니코드 조각으로 나뉘어 쓰는 글자 조각만 받는다) */
+@import 'pretendard-jp/dist/web/static/PretendardJP-Regular.css';
+@import 'pretendard-jp/dist/web/static/PretendardJP-Medium.css';
+@import 'pretendard-jp/dist/web/static/PretendardJP-SemiBold.css';
