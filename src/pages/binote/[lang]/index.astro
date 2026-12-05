@@ -56,8 +56,6 @@ const toc = [
   {b.guide.map((p) => <p>{p}</p>)}
   <div class="actions">
     <a class="button" href={BINOTE.guide[lang]}><Icon name="book-open" size={16} />{b.guideButton}</a>
-    {/* 미리 보기 전용: 아이보리 견본 쪽. 합치기 전에 지운다. */}
-    {lang === 'ko' && <a class="button text" href="/preview/ivory/">가이드 견본(미리 보기)</a>}
   </div>
 
   <h2 id="beta">{b.sections.beta}</h2>
