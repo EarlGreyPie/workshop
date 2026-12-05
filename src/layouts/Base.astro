@@ -113,7 +113,7 @@ const homeLabels = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].home]));
         root.dataset.themeChoice = choice;
         if (matchMedia('(pointer: coarse)').matches) root.dataset.density = 'roomy';
       })();
-      // 쪽 넘김 효과: 색 판(회색 ↔ 아이보리)이 바뀌는 이동이면 닦아 내기, 같은 판이면 겹쳐 바뀜(site.css).
+      // 쪽 넘김 효과: 색 판(회색 ↔ 아이보리)이 바뀌는 이동이면 내려 덮기, 같은 판이면 겹쳐 바뀜(site.css).
       (function () {
         var key = 'workshop-surface';
         window.addEventListener('pageswap', function () {
@@ -128,7 +128,12 @@ const homeLabels = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].home]));
             before = sessionStorage.getItem(key);
           } catch (err) {}
           var now = document.documentElement.dataset.surface || '';
-          if (before && before !== now && e.viewTransition.types) e.viewTransition.types.add('wipe');
+          if (!before || before === now || !e.viewTransition.types) return;
+          // 뒤로 가기면 걷히고, 앞으로 가면 내려 덮는다.
+          var back = false;
+          var act = window.navigation && navigation.activation;
+          if (act && act.navigationType === 'traverse' && act.from && act.entry) back = act.entry.index < act.from.index;
+          e.viewTransition.types.add(back ? 'cover-up' : 'cover-down');
         });
       })();
     </script>
