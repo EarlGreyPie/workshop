@@ -88,6 +88,7 @@ const homeLabels = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].home]));
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    {Astro.url.pathname.startsWith("/preview/") && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     {
       !koreanOnly &&
