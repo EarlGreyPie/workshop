@@ -30,9 +30,10 @@ const toc = [
   {b.intro.map((p) => <p class="lead">{p}</p>)}
   <div class="actions">
     <a class="button primary" href={BINOTE.app}><Icon name="external-link" size={16} />{b.openApp}</a>
-    <a class="button" href={BINOTE.beta}>{b.openBeta}</a>
+    <a class="button" href={BINOTE.beta}><Icon name="external-link" size={16} />{b.openBeta}</a>
     <a class="button text" href={BINOTE.repo}>{b.repo}</a>
   </div>
+  <p class="actions-note">{b.storeNote}</p>
   <div class="table-wrap">
     <table>
       <tbody>

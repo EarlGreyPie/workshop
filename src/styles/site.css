@@ -444,6 +444,15 @@ svg {
   gap: var(--space-4);
   margin: 0 0 var(--space-6);
 }
+/* 단추 줄 바로 아래 붙는 짧은 안내 한 줄 */
+.actions:has(+ .actions-note) {
+  margin-bottom: var(--space-3);
+}
+.actions-note {
+  margin: 0 0 var(--space-6);
+  font: var(--doc-small);
+  color: var(--text-secondary);
+}
 .button {
   display: inline-flex;
   align-items: center;
@@ -733,7 +742,8 @@ body.wide .content {
   color: var(--hero-ink-soft);
 }
 :root:lang(ko) .hero-copy p,
-:root:lang(ko) .card p {
+:root:lang(ko) .card p,
+:root:lang(ko) .actions-note {
   word-break: keep-all;
 }
 .has-hero .shell {
