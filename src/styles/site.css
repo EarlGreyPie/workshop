@@ -772,9 +772,19 @@ body.wide .content {
  * 문서 사이 View Transitions. 지원하지 않는 브라우저는 효과 없이 그냥 넘어간다.
  * 같은 색 판 안: 본문 겹쳐 바뀜 180ms.
  * 색 판이 바뀌면: 새 쪽이 위 줄 바로 아래에서 아래로 내려오며 덮는다(부드러운 경계, 260ms). 뒤로 갈 때는 위로 걷힌다.
+ * 대문을 드나들 때: 세 칸이 24 가라앉으며 흐려지고, 같은 전환 안에서 새 쪽이 내려 덮는다. 돌아오면 세 칸이 올라와 앉는다.
  * 위 줄은 효과에서 뺀다. 움직임 줄이기를 켠 사람에게는 끈다.
  */
 @media (prefers-reduced-motion: no-preference) {
+  .cards {
+    view-transition-name: hub-cards;
+  }
+  ::view-transition-old(hub-cards):only-child {
+    animation: workshop-cards-sink var(--motion-slow) var(--motion-easing) both;
+  }
+  ::view-transition-new(hub-cards):only-child {
+    animation: workshop-cards-rise var(--motion-slow) var(--motion-easing) both;
+  }
   @view-transition {
     navigation: auto;
   }
@@ -785,6 +795,19 @@ body.wide .content {
   ::view-transition-old(topbar),
   ::view-transition-new(topbar) {
     animation: none;
+  }
+  /* 대문의 위 줄은 그림 위에 얹혀 있어 그림과 한 장으로 움직인다. 다른 쪽의 위 줄만 그 자리에서 사라지거나 나타난다. */
+  .has-hero .topbar {
+    view-transition-name: none;
+  }
+  ::view-transition-group(topbar) {
+    z-index: 2;
+  }
+  ::view-transition-old(topbar):only-child {
+    animation: workshop-fade-out var(--motion-base) var(--motion-easing) both;
+  }
+  ::view-transition-new(topbar):only-child {
+    animation: workshop-fade-in var(--motion-base) var(--motion-easing) both;
   }
   ::view-transition-old(root),
   ::view-transition-new(root) {
@@ -827,5 +850,27 @@ body.wide .content {
   }
   to {
     mask-position: 0 100%;
+  }
+}
+@keyframes workshop-cards-sink {
+  to {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+@keyframes workshop-cards-rise {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+@keyframes workshop-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes workshop-fade-in {
+  from {
+    opacity: 0;
   }
 }

@@ -119,6 +119,7 @@ const homeLabels = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].home]));
         window.addEventListener('pageswap', function () {
           try {
             sessionStorage.setItem(key, document.documentElement.dataset.surface || '');
+            sessionStorage.setItem(key + '-hub', document.querySelector('.cards') ? '1' : '');
           } catch (e) {}
         });
         window.addEventListener('pagereveal', function (e) {
@@ -127,8 +128,15 @@ const homeLabels = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].home]));
           try {
             before = sessionStorage.getItem(key);
           } catch (err) {}
+          var wasHub = null;
+          try {
+            wasHub = sessionStorage.getItem(key + '-hub');
+          } catch (err) {}
           var now = document.documentElement.dataset.surface || '';
-          if (!before || before === now || !e.viewTransition.types) return;
+          var isHub = document.querySelector('.cards') ? '1' : '';
+          // 색 판이 바뀌거나 대문을 드나들 때(세 칸이 가라앉고 · 올라옴) 덮기를 쓴다.
+          var cover = before !== now || (wasHub !== null && wasHub !== isHub);
+          if (before === null || !cover || !e.viewTransition.types) return;
           // 뒤로 가기면 걷히고, 앞으로 가면 내려 덮는다.
           var back = false;
           var act = window.navigation && navigation.activation;
