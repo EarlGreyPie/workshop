@@ -878,43 +878,51 @@ body.wide .content {
   }
 }
 
-/* 대문 연주 영상 칸 (설계 2-3-3): 세 칸 바로 아래 넓은 칸 하나. 폰에서는 세로로 쌓는다. */
-.video-card {
+/* 대문 유튜브 칸 (설계 2-3-3): 베이직 스크립터 칸 바로 위, 칸 하나와 같은 폭의 한 줄 칸. 칸 전체가 링크.
+ * 세 칸 묶음 안에 두어 대문을 떠날 때 함께 가라앉는다. 세 칸이 한 줄로 쌓이는 폭에서는 세 칸 아래에 둔다.
+ */
+.cards {
+  position: relative;
+}
+.yt-slot {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--space-6));
+  width: calc((100% - var(--space-6) * 2) / 3);
+}
+.yt-card {
   display: flex;
   align-items: center;
-  gap: var(--space-6);
-  margin-top: var(--space-6);
+  gap: var(--space-4);
   padding: var(--space-6);
   border-radius: var(--radius-card);
   background: var(--bg-panel);
-  box-shadow: var(--elevation-1);
+  box-shadow: var(--elevation-2);
+  color: var(--text-primary);
+  text-decoration: none;
 }
-.video-icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: var(--control-large);
-  height: var(--control-large);
+.yt-card:hover .yt-go {
+  background: var(--bg-hover);
+}
+.yt-title {
+  font: var(--doc-h3);
+  white-space: nowrap;
+}
+.yt-go {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--control-regular);
+  padding: 0 var(--space-5);
   border-radius: var(--radius-control);
   background: var(--bg-active);
-  color: var(--text-secondary);
+  font: var(--type-body);
+  white-space: nowrap;
 }
-.video-text {
-  flex: 1;
-  min-width: 0;
-}
-.video-text p {
-  margin: var(--space-1) 0 0;
-  font: var(--doc-small);
-  color: var(--text-secondary);
-}
-:root:lang(ko) .video-text p {
-  word-break: keep-all;
-}
-@media (max-width: 599px) {
-  .video-card {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-5);
+@media (max-width: 899px) {
+  .yt-slot {
+    position: static;
+    width: auto;
   }
 }
