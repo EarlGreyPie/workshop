@@ -66,7 +66,7 @@ pnpm dev      # http://localhost:4321
 pnpm build    # 배포용 빌드 (dist)
 ```
 
-GitHub Actions는 쓰지 않는다. 빌드와 PR 미리 보기는 Cloudflare Pages가 맡는다(빌드 명령 `pnpm build`, 결과 폴더 `dist`, 제품 가지 `main`).
+GitHub Actions는 쓰지 않는다. 빌드와 PR 미리 보기는 Cloudflare Pages가 맡는다(빌드 명령 `pnpm build`, 결과 폴더 `dist`, 환경 변수 `NODE_VERSION=22`, 제품 가지 `main`).
 
 ## 라이선스
 
