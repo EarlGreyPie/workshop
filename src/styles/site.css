@@ -914,7 +914,7 @@ body.wide .content {
   white-space: nowrap;
 }
 .yt-mark {
-  color: var(--program-youtube);
+  color: var(--text-secondary);
 }
 .yt-go {
   margin-left: auto;
