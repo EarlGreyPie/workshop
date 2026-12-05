@@ -43,7 +43,7 @@ const langUrls = Object.fromEntries(LANGS.map((l) => [l, `/${l}/`])) as Record<L
     <div class="hero-shade"></div>
     <div class="hero-copy">
       <h1>{t.siteName}</h1>
-      <p>{t.tagline}</p>
+      <p>{t.tagline.split('\n').map((line, i) => (<>{i > 0 && <br />}{line}</>))}</p>
     </div>
   </section>
   <script is:inline define:vars={{ heroData, months: hero.months, fallback: hero.default }}>

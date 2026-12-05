@@ -1,0 +1,4 @@
+/* 간체 중국어 쪽만 불러오는 글꼴: Noto Sans SC(Pretendard의 한자 바탕인 본고딕 계열, 조각으로 나뉨) */
+@import '@fontsource/noto-sans-sc/400.css';
+@import '@fontsource/noto-sans-sc/500.css';
+@import '@fontsource/noto-sans-sc/600.css';

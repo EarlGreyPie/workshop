@@ -12,6 +12,8 @@ export interface BinoteText {
   facts: { label: string; value: string }[];
   openApp: string;
   openBeta: string;
+  /** 앱 단추 아래 한 줄: 정식·베타 저장 공간이 따로임 */
+  storeNote: string;
   repo: string;
   unofficial: string;
   sections: {
@@ -49,8 +51,9 @@ export const BINOTE_TEXT: Record<Lang, BinoteText> = {
       { label: '언어', value: '한국어 · English · 日本語 · 繁體中文 · 简体中文' },
       { label: '만든 사람', value: 'EarlGreyPie' },
     ],
-    openApp: '바로 쓰기',
-    openBeta: '베타 열기',
+    openApp: '정식 버전',
+    openBeta: '베타 버전',
+    storeNote: '정식 버전과 베타 버전은 저장 공간이 따로라, 곡은 .mme 파일로 저장해서 옮겨 주세요.',
     repo: 'GitHub 저장소',
     unofficial:
       '넥슨·마비노기 모바일과 관계없는 <strong>비공식 개인 팬 제작 도구</strong>입니다. 게임 이름·악기 이름·소리의 권리는 넥슨에 있습니다.',
@@ -110,8 +113,9 @@ export const BINOTE_TEXT: Record<Lang, BinoteText> = {
       { label: 'Languages', value: '한국어 · English · 日本語 · 繁體中文 · 简体中文' },
       { label: 'Made by', value: 'EarlGreyPie' },
     ],
-    openApp: 'Open app',
-    openBeta: 'Open beta',
+    openApp: 'Stable',
+    openBeta: 'Beta',
+    storeNote: 'Stable and beta keep separate storage. To move a song, save it as a .mme file and open it on the other one.',
     repo: 'GitHub repository',
     unofficial:
       'This is an <strong>unofficial, personal fan-made tool</strong>. It is not related to Nexon or Mabinogi Mobile. The rights to the game name, instrument names and sounds belong to Nexon.',
@@ -171,8 +175,9 @@ export const BINOTE_TEXT: Record<Lang, BinoteText> = {
       { label: '言語', value: '한국어・English・日本語・繁體中文・简体中文' },
       { label: '制作', value: 'EarlGreyPie' },
     ],
-    openApp: 'アプリを開く',
-    openBeta: 'ベータを開く',
+    openApp: '正式版',
+    openBeta: 'ベータ版',
+    storeNote: '正式版とベータ版は保存領域が別です。曲は .mme ファイルに保存して移してください。',
     repo: 'GitHub リポジトリ',
     unofficial:
       'ネクソンおよびマビノギモバイルとは関係のない、<strong>非公式の個人ファン制作ツール</strong>です。ゲーム名・楽器名・音の権利はネクソンにあります。',
@@ -232,8 +237,9 @@ export const BINOTE_TEXT: Record<Lang, BinoteText> = {
       { label: '語言', value: '한국어、English、日本語、繁體中文、简体中文' },
       { label: '製作', value: 'EarlGreyPie' },
     ],
-    openApp: '立即使用',
-    openBeta: '開啟測試版',
+    openApp: '正式版',
+    openBeta: '測試版',
+    storeNote: '正式版與測試版的儲存空間是分開的，歌曲請存成 .mme 檔案再移過去。',
     repo: 'GitHub 儲存庫',
     unofficial:
       '這是<strong>非官方的個人粉絲自製工具</strong>，與 Nexon、《瑪奇 Mobile》無關。遊戲名稱、樂器名稱與聲音的權利屬於 Nexon。',
@@ -293,8 +299,9 @@ export const BINOTE_TEXT: Record<Lang, BinoteText> = {
       { label: '语言', value: '한국어、English、日本語、繁體中文、简体中文' },
       { label: '制作', value: 'EarlGreyPie' },
     ],
-    openApp: '立即使用',
-    openBeta: '打开测试版',
+    openApp: '正式版',
+    openBeta: '测试版',
+    storeNote: '正式版与测试版的存储空间是分开的，歌曲请保存为 .mme 文件再转移。',
     repo: 'GitHub 仓库',
     unofficial:
       '这是<strong>非官方的个人粉丝制作工具</strong>，与 Nexon 及《玛奇 Mobile》无关。游戏名称、乐器名称和声音的权利归 Nexon 所有。',

@@ -19,12 +19,12 @@ export const LANG_NAMES: Record<Lang, string> = {
 export const LANG_STORAGE_KEY = 'workshop-lang';
 export const THEME_STORAGE_KEY = 'workshop-theme';
 
-export const REPO_URL = 'https://github.com/EarlGreyPie/workshop';
 /** 연주 영상 채널(EarlGreyPie 확정 2026-12-05, 설계 2-3-3). 대문의 "ALPEN 유튜브" 칸과 아랫줄 "YouTube" 링크가 이 주소로 간다. */
 export const YOUTUBE_URL = 'https://www.youtube.com/@alpenlark';
 
 interface Common {
   siteName: string;
+  /** 대문 소개글. 줄바꿈(\n)마다 한 줄로 보인다. */
   tagline: string;
   language: string;
   theme: string;
@@ -39,7 +39,6 @@ interface Common {
   footerNotice: string;
   footerGame: string;
   footerMadeBy: string;
-  footerSource: string;
   footerLicenses: string;
   koreanOnly: string;
   skipToContent: string;
@@ -50,7 +49,7 @@ interface Common {
 export const COMMON: Record<Lang, Common> = {
   ko: {
     siteName: 'EarlGreyPie 공방',
-    tagline: '마비노기 모바일 연주를 돕는 도구를 만들어 내놓는 곳입니다. 프로그램을 고르면 소개와 가이드를 볼 수 있습니다.',
+    tagline: '방문해 주셔서 감사합니다. 마비노기 모바일용 앱을 제작하고 있습니다.\n자세한 내용은 각 프로그램별 카드를 참고해 주세요.',
     language: '언어',
     theme: '밝기',
     themeLight: '밝게',
@@ -64,7 +63,6 @@ export const COMMON: Record<Lang, Common> = {
     footerNotice: '넥슨·데브캣과 무관한 비공식 사용자 제작 도구입니다.',
     footerGame: '마비노기 모바일 © NEXON',
     footerMadeBy: '만든 사람 EarlGreyPie',
-    footerSource: '사이트 원본',
     footerLicenses: '글꼴·아이콘 라이선스',
     koreanOnly: '',
     skipToContent: '본문으로 건너뛰기',
@@ -73,7 +71,7 @@ export const COMMON: Record<Lang, Common> = {
   },
   en: {
     siteName: 'EarlGreyPie Workshop',
-    tagline: 'Where tools that help you play music in Mabinogi Mobile are made and shared. Pick a program to see what it does and how to use it.',
+    tagline: 'Thank you for visiting. I make apps for Mabinogi Mobile.\nSee each program\'s card for details.',
     language: 'Language',
     theme: 'Theme',
     themeLight: 'Light',
@@ -87,7 +85,6 @@ export const COMMON: Record<Lang, Common> = {
     footerNotice: 'Unofficial fan-made tools. Not related to Nexon or devCAT.',
     footerGame: 'Mabinogi Mobile © NEXON',
     footerMadeBy: 'Made by EarlGreyPie',
-    footerSource: 'Site source',
     footerLicenses: 'Font and icon licenses',
     koreanOnly: 'This page is available in Korean only.',
     skipToContent: 'Skip to content',
@@ -96,7 +93,7 @@ export const COMMON: Record<Lang, Common> = {
   },
   ja: {
     siteName: 'EarlGreyPie 工房',
-    tagline: 'マビノギモバイルの演奏を手助けするツールを作って公開している場所です。プログラムを選ぶと、紹介とガイドを読めます。',
+    tagline: 'ご訪問ありがとうございます。マビノギモバイル用のアプリを制作しています。\n詳しくは各プログラムのカードをご覧ください。',
     language: '言語',
     theme: 'テーマ',
     themeLight: 'ライト',
@@ -110,7 +107,6 @@ export const COMMON: Record<Lang, Common> = {
     footerNotice: 'ネクソン・デブキャットとは関係のない、非公式のユーザー制作ツールです。',
     footerGame: 'マビノギモバイル © NEXON',
     footerMadeBy: '制作 EarlGreyPie',
-    footerSource: 'サイトのソース',
     footerLicenses: 'フォント・アイコンのライセンス',
     koreanOnly: 'このページは韓国語のみです。',
     skipToContent: '本文へスキップ',
@@ -119,7 +115,7 @@ export const COMMON: Record<Lang, Common> = {
   },
   'zh-TW': {
     siteName: 'EarlGreyPie 工坊',
-    tagline: '這裡製作並發布協助《瑪奇 Mobile》演奏的工具。選擇程式即可查看介紹與指南。',
+    tagline: '感謝您的造訪。我正在製作《瑪奇 Mobile》用的應用程式。\n詳細內容請參考各程式的卡片。',
     language: '語言',
     theme: '主題',
     themeLight: '淺色',
@@ -133,7 +129,6 @@ export const COMMON: Record<Lang, Common> = {
     footerNotice: '與 Nexon、devCAT 無關的非官方使用者自製工具。',
     footerGame: '瑪奇 Mobile © NEXON',
     footerMadeBy: '製作 EarlGreyPie',
-    footerSource: '網站原始碼',
     footerLicenses: '字型與圖示授權',
     koreanOnly: '此頁面僅提供韓文版。',
     skipToContent: '跳到內文',
@@ -142,7 +137,7 @@ export const COMMON: Record<Lang, Common> = {
   },
   'zh-Hans': {
     siteName: 'EarlGreyPie 工坊',
-    tagline: '这里制作并发布协助《玛奇 Mobile》演奏的工具。选择程序即可查看介绍和指南。',
+    tagline: '感谢您的访问。我正在制作《玛奇 Mobile》用的应用。\n详细内容请参考各程序的卡片。',
     language: '语言',
     theme: '主题',
     themeLight: '浅色',
@@ -156,7 +151,6 @@ export const COMMON: Record<Lang, Common> = {
     footerNotice: '与 Nexon、devCAT 无关的非官方用户自制工具。',
     footerGame: '玛奇 Mobile © NEXON',
     footerMadeBy: '制作 EarlGreyPie',
-    footerSource: '网站源代码',
     footerLicenses: '字体与图标许可',
     koreanOnly: '此页面仅提供韩文版。',
     skipToContent: '跳到正文',
