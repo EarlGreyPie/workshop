@@ -15,7 +15,7 @@ const langs = [...LANGS];
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{COMMON.ko.siteName} · {COMMON.en.siteName}</title>
-    <meta name="description" content={COMMON.ko.tagline} />
+    <meta name="description" content={COMMON.ko.tagline.replace(/\n/g, ' ')} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={`/${l}/`} />)}
     <link rel="alternate" hreflang="x-default" href="/" />
