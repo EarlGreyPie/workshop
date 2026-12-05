@@ -13,6 +13,7 @@ import {
   LANG_STORAGE_KEY,
   PROGRAM_NAMES,
   REPO_URL,
+  YOUTUBE_URL,
   THEME_STORAGE_KEY,
   type Lang,
 } from '../i18n/langs';
@@ -249,7 +250,7 @@ const homeLabels = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].home]));
       <div class="footer-inner">
         <p>{t.footerNotice} {t.footerGame}</p>
         <p>
-          {t.footerMadeBy}{' · '}<a href={REPO_URL}>{t.footerSource}</a>{' · '}<a href="/licenses/third-party.txt">{t.footerLicenses}</a>
+          {t.footerMadeBy}{' · '}<a href={REPO_URL}>{t.footerSource}</a>{' · '}<a href={YOUTUBE_URL}>YouTube</a>{' · '}<a href="/licenses/third-party.txt">{t.footerLicenses}</a>
         </p>
         <p class="footer-langs" lang="">
           {

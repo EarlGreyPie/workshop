@@ -20,6 +20,8 @@ export const LANG_STORAGE_KEY = 'workshop-lang';
 export const THEME_STORAGE_KEY = 'workshop-theme';
 
 export const REPO_URL = 'https://github.com/EarlGreyPie/workshop';
+/** 연주 영상 채널(재혁 확정 2026-12-05, 설계 2-3-3). 화면에는 "YouTube"만 적고 핸들 글자는 보이지 않는다. */
+export const YOUTUBE_URL = 'https://www.youtube.com/@alpenlark';
 
 interface Common {
   siteName: string;
