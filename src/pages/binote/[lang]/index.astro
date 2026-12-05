@@ -1,0 +1,86 @@
+---
+/* 바이노트 소개 (5개 언어). 앱은 binote.pages.dev 에 그대로 두고 링크만 건다. */
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import { LANGS, type Lang } from '../../../i18n/langs';
+import { BINOTE_TEXT } from '../../../i18n/binote';
+import { BINOTE } from '../../../i18n/links';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const b = BINOTE_TEXT[lang];
+const langUrls = Object.fromEntries(LANGS.map((l) => [l, `/binote/${l}/`])) as Record<Lang, string>;
+const toc = [
+  { id: 'before-start', label: b.sections.beforeStart },
+  { id: 'guide', label: b.sections.guide },
+  { id: 'beta', label: b.sections.beta },
+  { id: 'compat', label: b.sections.compat },
+  { id: 'contact', label: b.sections.contact },
+  { id: 'credits', label: b.sections.credits },
+];
+---
+<Base lang={lang} title={b.title} description={b.description} accent="binote" toc={toc} langUrls={langUrls}>
+  <div class="program-head">
+    <span class="dot dot-binote" aria-hidden="true"></span>
+    <h1>{b.title}</h1>
+  </div>
+  {b.intro.map((p) => <p class="lead">{p}</p>)}
+  <div class="actions">
+    <a class="button primary" href={BINOTE.app}><Icon name="external-link" size={16} />{b.openApp}</a>
+    <a class="button" href={BINOTE.beta}>{b.openBeta}</a>
+    <a class="button text" href={BINOTE.repo}>{b.repo}</a>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        {
+          b.facts.map((f) => (
+            <tr>
+              <th scope="row">{f.label}</th>
+              <td>{f.value}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="callout small" set:html={b.unofficial} />
+
+  <h2 id="before-start">{b.sections.beforeStart}</h2>
+  <ul>{b.beforeStart.map((item) => <li set:html={item} />)}</ul>
+
+  <h2 id="guide">{b.sections.guide}</h2>
+  {b.guide.map((p) => <p>{p}</p>)}
+  <div class="actions">
+    <a class="button" href={BINOTE.guide[lang]}><Icon name="book-open" size={16} />{b.guideButton}</a>
+  </div>
+
+  <h2 id="beta">{b.sections.beta}</h2>
+  <ul>{b.beta.map((item) => <li set:html={item} />)}</ul>
+
+  <h2 id="compat">{b.sections.compat}</h2>
+  {b.compat.map((p) => <p>{p}</p>)}
+
+  <h2 id="contact">{b.sections.contact}</h2>
+  <ul>{b.contact.map((item) => <li set:html={item} />)}</ul>
+
+  <h2 id="credits">{b.sections.credits}</h2>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        {
+          b.credits.map((c) => (
+            <tr>
+              <th scope="row">{c.label}</th>
+              <td>{c.value}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  {b.creditsNote.map((p) => <p class="small muted" set:html={p} />)}
+</Base>

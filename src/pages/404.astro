@@ -1,0 +1,21 @@
+---
+/* 없는 쪽. Cloudflare Pages가 404.html을 찾으면 그대로 보여 준다. */
+import Base from '../layouts/Base.astro';
+import { COMMON, LANGS, type Lang } from '../i18n/langs';
+
+const langUrls = Object.fromEntries(LANGS.map((l) => [l, `/${l}/`])) as Record<Lang, string>;
+const t = COMMON.ko;
+---
+<Base lang="ko" title={t.notFoundTitle} description={t.notFoundBody} langUrls={langUrls}>
+  <h1>{t.notFoundTitle}</h1>
+  <p>{t.notFoundBody}</p>
+  <ul>
+    {
+      LANGS.map((l: Lang) => (
+        <li lang={l}>
+          <a href={`/${l}/`}>{COMMON[l].home}</a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

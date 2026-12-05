@@ -1,0 +1,119 @@
+---
+/* 대문: 세 프로그램 칸. 언어마다 한 쪽. */
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { COMMON, LANGS, PROGRAM_NAMES, YOUTUBE_URL, type Lang } from '../../i18n/langs';
+import { HUB } from '../../i18n/hub';
+import { BINOTE, MOBICAT } from '../../i18n/links';
+import hero from '../../data/hero.json';
+
+// 스크립트가 꺼져 있으면 기본 그림(가을)이 보인다. 달마다 고르기는 아래 스크립트가 맡는다.
+type HeroImage = (typeof hero.images)[keyof typeof hero.images];
+const images = hero.images as Record<string, HeroImage>;
+const first = images[hero.default];
+const srcset = (name: string, img: HeroImage) =>
+  img.widths.map((w) => `/hero/${name}-${w}.webp ${w}w`).join(', ');
+const heroStyle = `--focus-x:${first.focus.x}%;--focus-y:${first.focus.y}%;--focus-phone-x:${first.focusPhone.x}%;--focus-phone-y:${first.focusPhone.y}%`;
+const heroData = Object.fromEntries(
+  Object.entries(images).map(([name, img]) => [
+    name,
+    { srcset: srcset(name, img), focus: img.focus, focusPhone: img.focusPhone, copySide: img.copySide },
+  ]),
+);
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = COMMON[lang];
+const h = HUB[lang];
+const langUrls = Object.fromEntries(LANGS.map((l) => [l, `/${l}/`])) as Record<Lang, string>;
+---
+<Base lang={lang} title={t.siteName} description={h.description} langUrls={langUrls} wide hero>
+  <section class="hero" slot="hero" data-hero data-copy-side={first.copySide} style={heroStyle}>
+    <img
+      src={`/hero/${hero.default}-${first.widths[0]}.webp`}
+      srcset={srcset(hero.default, first)}
+      sizes="100vw"
+      alt=""
+      decoding="async"
+      fetchpriority="high"
+    />
+    <div class="hero-shade"></div>
+    <div class="hero-copy">
+      <h1>{t.siteName}</h1>
+      <p>{t.tagline}</p>
+    </div>
+  </section>
+  <script is:inline define:vars={{ heroData, months: hero.months, fallback: hero.default }}>
+    // 방문한 사람 기기의 오늘 달로 그림을 고른다(빌드 때 고르면 다시 빌드할 때까지 그대로라서).
+    (function () {
+      var name = months[String(new Date().getMonth() + 1)];
+      var img = heroData[name] || heroData[fallback];
+      if (!img || name === fallback) return;
+      var el = document.querySelector('[data-hero]');
+      if (!el) return;
+      var pic = el.querySelector('img');
+      pic.srcset = img.srcset;
+      el.dataset.copySide = img.copySide;
+      el.style.setProperty('--focus-x', img.focus.x + '%');
+      el.style.setProperty('--focus-y', img.focus.y + '%');
+      el.style.setProperty('--focus-phone-x', img.focusPhone.x + '%');
+      el.style.setProperty('--focus-phone-y', img.focusPhone.y + '%');
+    })();
+  </script>
+  <ul class="cards">
+    <li>
+      <section class="card" aria-labelledby="card-mobicat">
+        <div class="card-head">
+          <span class="dot dot-mobicat" aria-hidden="true"></span>
+          <h2 class="card-title" id="card-mobicat">{PROGRAM_NAMES.mobicat[lang]}</h2>
+          <span class="chip">{h.cards.mobicat.status}</span>
+        </div>
+        <p>{h.cards.mobicat.line}</p>
+        <div class="actions">
+          <a class="button small" href="/mobicat/ko/">{h.about}</a>
+          <a class="button small" href={MOBICAT.releases}><Icon name="download" size={16} />{h.download}</a>
+          <a class="button small text" href={MOBICAT.wiki}>{h.guide}</a>
+        </div>
+      </section>
+    </li>
+    <li>
+      <section class="card" aria-labelledby="card-binote">
+        <div class="card-head">
+          <span class="dot dot-binote" aria-hidden="true"></span>
+          <h2 class="card-title" id="card-binote">{PROGRAM_NAMES.binote[lang]}</h2>
+          <span class="chip">{h.cards.binote.status}</span>
+        </div>
+        <p>{h.cards.binote.line}</p>
+        <div class="actions">
+          <a class="button small" href={`/binote/${lang}/`}>{h.about}</a>
+          <a class="button small" href={BINOTE.app}><Icon name="external-link" size={16} />{h.openApp}</a>
+          <a class="button small text" href={BINOTE.guide[lang]}>{h.guide}</a>
+        </div>
+      </section>
+    </li>
+    <li>
+      <section class="card waiting" aria-labelledby="card-basic-scriptor">
+        <div class="card-head">
+          <span class="dot dot-basicScriptor" aria-hidden="true"></span>
+          <h2 class="card-title" id="card-basic-scriptor">
+            <a href="/basic-scriptor/ko/">{PROGRAM_NAMES.basicScriptor[lang]}</a>
+          </h2>
+          <span class="chip">{h.cards.basicScriptor.status}</span>
+        </div>
+        <p>{h.cards.basicScriptor.line}</p>
+        <p class="soon">{h.soon}</p>
+      </section>
+    </li>
+    <li class="yt-slot">
+      <a class="yt-card" href={YOUTUBE_URL}>
+        <span class="dot dot-youtube" aria-hidden="true"></span>
+        <span class="yt-title">{h.video.title}</span>
+        <span class="yt-mark"><Icon name="square-play" size={20} /></span>
+        <span class="yt-go">{h.video.button}<Icon name="arrow-up-right" size={14} /></span>
+      </a>
+    </li>
+  </ul>
+</Base>

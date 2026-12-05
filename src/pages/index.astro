@@ -1,0 +1,64 @@
+---
+/*
+ * 맨 처음 쪽: 기억된 언어, 없으면 브라우저 언어로 /{언어}/ 에 보낸다.
+ * 스크립트가 꺼져 있으면 언어 목록을 보여 준다.
+ */
+import '../styles/tokens.css';
+import '../styles/site.css';
+import { COMMON, LANGS, LANG_NAMES, LANG_STORAGE_KEY } from '../i18n/langs';
+
+const langs = [...LANGS];
+---
+<!doctype html>
+<html lang="ko" data-theme="modern-minimal-light" data-density="compact" data-accent="none" data-surface="show">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{COMMON.ko.siteName} · {COMMON.en.siteName}</title>
+    <meta name="description" content={COMMON.ko.tagline} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={`/${l}/`} />)}
+    <link rel="alternate" hreflang="x-default" href="/" />
+    <script is:inline define:vars={{ langs, langKey: LANG_STORAGE_KEY }}>
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem(langKey);
+        } catch (e) {}
+        function pick() {
+          if (saved && langs.indexOf(saved) >= 0) return saved;
+          var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'ko'];
+          for (var i = 0; i < list.length; i++) {
+            var tag = String(list[i]).toLowerCase();
+            if (tag.indexOf('ko') === 0) return 'ko';
+            if (tag.indexOf('ja') === 0) return 'ja';
+            if (tag.indexOf('zh') === 0) {
+              // 번체: 대만·홍콩·마카오와 Hant 표기. 그 밖의 중국어는 간체.
+              if (/hant|-tw|-hk|-mo/.test(tag)) return 'zh-TW';
+              return 'zh-Hans';
+            }
+            if (tag.indexOf('en') === 0) return 'en';
+          }
+          return 'en';
+        }
+        location.replace('/' + pick() + '/');
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="content" style="padding: var(--space-9) var(--space-6)">
+      <h1>{COMMON.ko.siteName}</h1>
+      <ul>
+        {
+          LANGS.map((l) => (
+            <li>
+              <a href={`/${l}/`} hreflang={l} lang={l}>
+                {LANG_NAMES[l]} · {COMMON[l].siteName}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+  </body>
+</html>

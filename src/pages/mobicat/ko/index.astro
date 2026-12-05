@@ -1,0 +1,142 @@
+---
+/*
+ * 모비캣 소개 (한국어). MOBICAT_Releases README에서 옮겼다.
+ * 설치 파일은 올리지 않고 릴리스 쪽으로 잇는다(이용 안내: 파일 대신 페이지 링크로 공유).
+ * 판 번호가 든 파일 이름은 적지 않는다. 새 판이 나와도 이 쪽을 고칠 일이 없게 한다.
+ */
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import { LANGS, type Lang } from '../../../i18n/langs';
+import { MOBICAT } from '../../../i18n/links';
+
+const langUrls = Object.fromEntries(LANGS.map((l) => [l, '/mobicat/ko/'])) as Record<Lang, string>;
+const toc = [
+  { id: 'features', label: '기능' },
+  { id: 'install', label: '설치' },
+  { id: 'support', label: '지원 환경' },
+  { id: 'guide', label: '가이드' },
+  { id: 'report', label: '버그 제보 · 기능 제안' },
+  { id: 'privacy', label: '개인 정보' },
+  { id: 'terms', label: '이용 안내' },
+];
+const features = [
+  ['연주', '가진 악보를 찾아 고르고, 지금 연주 상태를 봅니다'],
+  ['대기열', '혼자 칠 곡을 줄 세워 차례로 칩니다'],
+  ['동시 시작', '여럿이 약속 시각에 함께 연주를 시작합니다'],
+  ['연주회 준비', '셋리 · 명부 · 자리 배치 · 세션 역할을 준비하고 연주회 날 진행을 돕습니다'],
+  ['생활', '가공 시설 진행 · 생활 루틴을 보고 관리합니다'],
+  ['오버레이', '게임 위에 연주 · 세션 · 생활 · 미션 카드를 띄웁니다(자리 · 모양 · 스킨 선택)'],
+];
+---
+<Base
+  lang="ko"
+  title="모비캣"
+  description="모비캣(MOBICAT)은 마비노기 모바일 PC판의 AI 커넥트 기능에 맞춘 윈도우 보조 프로그램입니다."
+  accent="mobicat"
+  toc={toc}
+  langUrls={langUrls}
+  koreanOnly
+>
+  <div class="program-head">
+    <span class="dot dot-mobicat" aria-hidden="true"></span>
+    <h1>모비캣</h1>
+    <span class="chip">0.9 베타</span>
+  </div>
+  <p class="lead">
+    마비노기 모바일 PC판의 AI 커넥트 기능에 맞춘 윈도우 보조 프로그램입니다. 연주, 연주회, 생활과 여러 오버레이 기능을
+    지원합니다.
+  </p>
+  <div class="actions">
+    <a class="button primary" href={MOBICAT.releases}><Icon name="download" size={16} />내려받기</a>
+    <a class="button" href={MOBICAT.wiki}><Icon name="book-open" size={16} />가이드(위키)</a>
+    <a class="button text" href={MOBICAT.repo}>GitHub 배포 페이지</a>
+  </div>
+  <div class="callout small">
+    <p>
+      모비캣은 <strong>유저가 만든 비공식 도구</strong>입니다. <strong>넥슨(Nexon) · 데브캣(devCAT)과 무관</strong>하며,
+      그들이 만들거나 보증하지 않았습니다. 게임이 함께 설치하는 <strong>공식 AI 커넥트 CLI 데이터만</strong> 씁니다. 게임
+      파일을 고치지 않고 게임 프로세스에 들어가지 않으며, 오버레이는 게임 위에 띄우는 별도 창입니다.
+    </p>
+  </div>
+
+  <h2 id="features">기능</h2>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        {
+          features.map(([name, line]) => (
+            <tr>
+              <th scope="row">{name}</th>
+              <td>{line}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>게임에 명령을 보내는 기능은 <strong>기본이 꺼져 있고</strong>, 사용자가 켠 것만 동작합니다. 결과를 모르면 다시 보내지 않습니다.</p>
+
+  <h2 id="install">설치</h2>
+  <ol>
+    <li>
+      <a href={MOBICAT.releases}>배포 페이지의 최신 판</a>에서 설치 파일을 받아 실행합니다. 관리자 권한은 없어도 됩니다.
+      설치 폴더를 고르려면 Installer 파일로 설치하세요.
+    </li>
+    <li>
+      파란 <strong>"Windows의 PC 보호"</strong> 창이 뜨면 <code>추가 정보</code> → <code>실행</code>을 누릅니다. 서명되지
+      않은 프로그램이라 처음 설치할 때 한 번 뜹니다.
+    </li>
+    <li>
+      게임에서 <strong>설정 → 게임 → <code>마비노기 모바일 AI 커넥터 Beta</code></strong>를 켭니다. 7일 동안 쓰지 않으면 게임이
+      이 옵션을 저절로 끕니다.
+    </li>
+    <li>모비캣 홈 탭 머리줄이 <code>게임 연결됨</code>으로 바뀌면 준비 끝입니다.</li>
+  </ol>
+  <p>
+    자동 업데이트는 설치판에서만 됩니다. 휴대용(zip)을 쓰면 새 판이 나올 때 zip을 다시 받아 주세요. 사용자 설정과 기록은
+    <code>%LOCALAPPDATA%\MOBICAT</code>에 따로 있어 업데이트 · 제거와 상관없이 남습니다.
+  </p>
+
+  <h2 id="support">지원 환경</h2>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr><th scope="row">Windows</th><td>Windows 10(2004 이상) · Windows 11, 64비트(x64)</td></tr>
+        <tr><th scope="row">게임</th><td>마비노기 모바일 <strong>PC 클라이언트 · 한국 서버</strong></td></tr>
+        <tr><th scope="row">일본 · 대만 서버</th><td>서버별 AI 커넥트 기능이 열리면 대응할 예정입니다.</td></tr>
+        <tr><th scope="row">.NET</th><td>앱 안에 들어 있어 따로 설치하지 않습니다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="guide">가이드</h2>
+  <p>사용법 · 알려진 제한 · 문제 해결은 GitHub 위키에 정리하고 있습니다.</p>
+  <div class="actions">
+    <a class="button" href={MOBICAT.wiki}><Icon name="book-open" size={16} />모비캣 위키 열기</a>
+  </div>
+
+  <h2 id="report">버그 제보 · 기능 제안</h2>
+  <ul>
+    <li><a href={MOBICAT.issues}>GitHub Issues</a>에서 틀을 골라 적어 주세요.</li>
+    <li>
+      버그는 <strong>진단 묶음</strong>을 붙여 주시면 원인을 찾기 쉽습니다. 트레이 아이콘 오른쪽 단추 → <code>도움말</code> →
+      <code>진단 묶음 만들기…</code>
+    </li>
+    <li><strong>캐릭터 이름 · 길드명 같은 개인 정보는 적지 마세요.</strong> Issues는 누구나 볼 수 있습니다.</li>
+  </ul>
+
+  <h2 id="privacy">개인 정보</h2>
+  <p>
+    모비캣은 설정 · 기록을 내 PC에만 두고 <strong>밖으로 보내지 않습니다.</strong> 인터넷은 업데이트 확인, 연주 동시 시작의
+    표준시 측정, 그리고 켜 두었을 때의 연주회 묶음 받기에만 씁니다. 진단 묶음은 내가 직접 만들어 직접 붙일 때만 전달됩니다.
+  </p>
+
+  <h2 id="terms">이용 안내</h2>
+  <ul>
+    <li><strong>비영리, 누구나 무료로 쓸 수 있습니다.</strong></li>
+    <li>친구에게 알려 줄 때는 파일 대신 <strong>이 쪽이나 배포 페이지 링크</strong>를 나눠 주세요. 고친 파일이 돌면 받은 분이 위험할 수 있습니다.</li>
+    <li>앱 파일을 고치거나 다시 나눠 주는 것, 영리적인 사용은 하지 말아 주세요.</li>
+    <li>넥슨 · 데브캣과 무관한 개인 제작 도구이고, 쓰다 생긴 문제는 책임지기 어렵습니다. 게임 이용 약관은 각자 지켜 주세요.</li>
+  </ul>
+  <p class="small muted">전문은 <a href={MOBICAT.terms}>이용 안내 · 약관(TERMS.md)</a>에 있습니다.</p>
+</Base>
