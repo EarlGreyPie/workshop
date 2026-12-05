@@ -42,9 +42,11 @@ interface Props {
   wide?: boolean;
   /** 대문처럼 맨 위에 그림 칸(slot "hero")을 깔고 위 줄을 그 위에 얹는 쪽 */
   hero?: boolean;
+  /** 밝은 테마의 바탕 판. show = 회색(대문 · 프로그램 소개), read = 아이보리(가이드 본문 · 목록) */
+  surface?: 'show' | 'read';
 }
 
-const { lang, title, description, accent = 'none', toc, langUrls, koreanOnly = false, wide = false, hero = false } = Astro.props;
+const { lang, title, description, accent = 'none', toc, langUrls, koreanOnly = false, wide = false, hero = false, surface = 'show' } = Astro.props;
 const t = COMMON[lang];
 const hasToc = toc !== undefined && toc.length > 0;
 const site = Astro.site ?? new URL('https://earlgreypie.pages.dev/');
@@ -78,6 +80,7 @@ const homeLabels = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].home]));
   data-theme="modern-minimal-light"
   data-density="compact"
   data-accent={accent}
+  data-surface={surface}
   data-korean-only={koreanOnly ? 'true' : undefined}
 >
   <head>

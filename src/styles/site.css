@@ -54,6 +54,22 @@
   --on-accent: #ffffff;
 }
 
+/* ---- 밝은 테마의 두 바탕 판 (재혁 확정 2026-12-05, 설계 2-3-1) ----
+ * 보여 주는 쪽(대문, 프로그램 소개)은 회색 판, 읽는 쪽(가이드 본문, 가이드 목록)은 아이보리 판.
+ * 글자 색과 강조색은 두 판이 같다. 어두운 테마는 규격 값 그대로.
+ */
+[data-theme='modern-minimal-light'][data-surface='show'] {
+  --bg-canvas: #e2e4e8;
+  --bg-panel: #f2f3f5;
+  --bg-active: #e6e8ec;
+}
+[data-theme='modern-minimal-light'][data-surface='read'] {
+  --bg-canvas: #f2eee1;
+  --bg-panel: #fcf9ef;
+  --bg-active: #f0ecde;
+  --line-strong: #cfc9b8;
+}
+
 /* ---- 바탕 ---- */
 *,
 *::before,
@@ -243,7 +259,7 @@ svg {
   padding: 0 var(--space-4);
   font: var(--type-label);
   font-weight: 600;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
 }
 .toc a {
   display: flex;
@@ -476,7 +492,7 @@ svg {
   height: 20px;
   padding: 0 var(--space-4);
   border-radius: var(--radius-pill);
-  background: var(--bg-raised);
+  background: var(--bg-active);
   color: var(--text-secondary);
   font: var(--type-caption);
   font-weight: 500;
@@ -580,7 +596,7 @@ body.wide .content {
 .footer {
   border-top: 1px solid var(--line-faint);
   background: var(--bg-panel);
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   font: var(--doc-caption);
 }
 .footer-inner {
@@ -595,7 +611,7 @@ body.wide .content {
   margin-top: var(--space-4) !important;
 }
 .footer-langs [aria-current] {
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-weight: 600;
 }
 
@@ -722,7 +738,7 @@ body.wide .content {
 .card .soon {
   margin: auto 0 0;
   flex: none;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
 }
 @media (max-width: 599px) {
   :root {
