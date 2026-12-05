@@ -109,8 +109,9 @@ const langUrls = Object.fromEntries(LANGS.map((l) => [l, `/${l}/`])) as Record<L
     </li>
     <li class="yt-slot">
       <a class="yt-card" href={YOUTUBE_URL}>
-        <Icon name="square-play" size={20} />
+        <span class="dot dot-youtube" aria-hidden="true"></span>
         <span class="yt-title">{h.video.title}</span>
+        <span class="yt-mark"><Icon name="square-play" size={20} /></span>
         <span class="yt-go">{h.video.button}<Icon name="arrow-up-right" size={14} /></span>
       </a>
     </li>

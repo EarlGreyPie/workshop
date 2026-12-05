@@ -19,6 +19,8 @@
   --program-mobicat: #efa39b;
   --program-binote: #3b6fd8;
   --program-basic-scriptor: var(--state-idle);
+  /* 유튜브 칸 점: 채도를 낮춘 빨강(쨍한 브랜드 빨강 대신) */
+  --program-youtube: #d0645c;
 }
 
 /* 일본어·중국어는 기기 글꼴을 쓴다(Pretendard GOV 조각 글꼴은 한글 + 라틴만 고르게 들어 있다). */
@@ -510,6 +512,9 @@ svg {
 .dot-binote {
   background: var(--program-binote);
 }
+.dot-youtube {
+  background: var(--program-youtube);
+}
 .dot-basicScriptor {
   background: var(--program-basic-scriptor);
 }
@@ -907,6 +912,9 @@ body.wide .content {
 .yt-title {
   font: var(--doc-h3);
   white-space: nowrap;
+}
+.yt-mark {
+  color: var(--program-youtube);
 }
 .yt-go {
   margin-left: auto;
