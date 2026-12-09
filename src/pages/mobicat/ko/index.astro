@@ -42,7 +42,7 @@ const features = [
   <div class="program-head">
     <span class="dot dot-mobicat" aria-hidden="true"></span>
     <h1>모비캣</h1>
-    <span class="chip">0.9 베타</span>
+    <span class="chip">정식</span>
   </div>
   <p class="lead">
     마비노기 모바일 PC판의 AI 커넥트 기능에 맞춘 윈도우 보조 프로그램입니다. 연주, 연주회, 방송, 생활과 여러 오버레이
@@ -50,7 +50,7 @@ const features = [
   </p>
   <div class="actions">
     <a class="button primary" href={MOBICAT.releases}><Icon name="download" size={16} />내려받기</a>
-    <a class="button" href={MOBICAT.wiki}><Icon name="book-open" size={16} />가이드(위키)</a>
+    <a class="button" href={MOBICAT.guide}><Icon name="book-open" size={16} />가이드</a>
     <a class="button text" href={MOBICAT.repo}>GitHub 배포 페이지</a>
   </div>
   <div class="callout small">
@@ -76,7 +76,11 @@ const features = [
       </tbody>
     </table>
   </div>
-  <p>게임에 명령을 보내는 기능은 <strong>기본이 꺼져 있고</strong>, 사용자가 켠 것만 동작합니다. 결과를 모르면 다시 보내지 않습니다.</p>
+  <p>
+    게임에 명령을 보내는 기능은 <strong>내가 단추를 눌렀을 때만</strong> 동작합니다. 생활 실행은 기본이 꺼져 있어 설정에서 켜야
+    하고, 감정표현 보내기(<code>소셜 실행</code>)는 새로 설치하면 켜져 있습니다(설정 → 홈에서 끌 수 있습니다). 결과를 모르면
+    다시 보내지 않습니다.
+  </p>
 
   <h2 id="install">설치</h2>
   <ol>
@@ -89,7 +93,7 @@ const features = [
       않은 프로그램이라 처음 설치할 때 한 번 뜹니다.
     </li>
     <li>
-      게임에서 <strong>설정 → 게임 → <code>마비노기 모바일 AI 커넥터 Beta</code></strong>를 켭니다. 7일 동안 쓰지 않으면 게임이
+      게임에서 <strong>환경 설정 → 게임 → AI 제어 → <code>마비노기 모바일 AI 커넥터</code></strong>(Beta 표시)를 켭니다. 7일 동안 쓰지 않으면 게임이
       이 옵션을 저절로 끕니다.
     </li>
     <li>모비캣 홈 탭 머리줄이 <code>게임 연결됨</code>으로 바뀌면 준비 끝입니다.</li>
@@ -112,9 +116,9 @@ const features = [
   </div>
 
   <h2 id="guide">가이드</h2>
-  <p>사용법 · 알려진 제한 · 문제 해결은 GitHub 위키에 정리하고 있습니다.</p>
+  <p>사용법 · 알려진 제한 · 문제 해결은 배포 페이지의 가이드북 절에서 안내합니다. 앱의 <code>도움말 → 가이드북</code>도 같은 곳으로 갑니다.</p>
   <div class="actions">
-    <a class="button" href={MOBICAT.wiki}><Icon name="book-open" size={16} />모비캣 위키 열기</a>
+    <a class="button" href={MOBICAT.guide}><Icon name="book-open" size={16} />모비캣 가이드북 열기</a>
   </div>
 
   <h2 id="report">버그 제보 · 기능 제안</h2>
@@ -130,8 +134,10 @@ const features = [
   <h2 id="privacy">개인 정보</h2>
   <p>
     모비캣은 설정 · 기록을 내 PC에만 두고 <strong>밖으로 보내지 않습니다.</strong> 인터넷은 업데이트 확인과, 켜 두었을 때의
-    연주회 묶음 받기에 씁니다. 실험 기능인 원격 제어 · 현장 곡 실시간 공유는 사용자가 켰을 때만 중계
-    서버를 거쳐 방송 · 연주회 진행 정보를 주고받습니다. 진단 묶음은 내가 직접 만들어 직접 붙일 때만 전달됩니다.
+    연주회 묶음 받기에 씁니다. 실험 기능인 원격 제어와 현장 곡 실시간 보내기(주최자)는 사용자가 켰을 때만 중계
+    서버를 거쳐 방송 · 연주회 진행 정보를 주고받습니다. 현장 곡 실시간 받기(관객)는 <strong>기본이 켜져 있고</strong>,
+    주최자가 실시간 보내기를 켠 연주회를 받아 둔 날 연주회 모드를 켜면 중계 서버에 연결해 현장 곡 목록을 받습니다(설정 →
+    연주회에서 끌 수 있습니다). 주최자가 보내는 것은 현장 곡 · 악보 제목과 참가자 메모의 첫 줄(연주자 이름 자리)입니다. 진단 묶음은 내가 직접 만들어 직접 붙일 때만 전달됩니다.
   </p>
 
   <h2 id="terms">이용 안내</h2>
