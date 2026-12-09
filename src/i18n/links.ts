@@ -4,7 +4,10 @@ import type { Lang } from './langs';
 export const MOBICAT = {
   releases: 'https://github.com/EarlGreyPie/MOBICAT_Releases/releases/latest',
   repo: 'https://github.com/EarlGreyPie/MOBICAT_Releases',
-  wiki: 'https://github.com/EarlGreyPie/MOBICAT_Releases/wiki',
+  // 앱 `도움말 → 가이드북` 과 같은 곳(README 가이드북 절). 가이드북이 따로 올라가면 README 절의 링크만 바뀐다.
+  guide: 'https://github.com/EarlGreyPie/MOBICAT_Releases#가이드북',
+  // 대문 카드가 쓰는 옛 이름. 위키는 비어 있어 가이드북 절로 같이 보낸다.
+  wiki: 'https://github.com/EarlGreyPie/MOBICAT_Releases#가이드북',
   issues: 'https://github.com/EarlGreyPie/MOBICAT_Releases/issues/new/choose',
   terms: 'https://github.com/EarlGreyPie/MOBICAT_Releases/blob/main/TERMS.md',
 };
