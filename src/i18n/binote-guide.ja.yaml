@@ -1,0 +1,182 @@
+# 바이노트 가이드 쪽 문구 (일본어, ja). 한국어 파일(binote-guide.ko.yaml)을 따라 맞춘 번역입니다.
+# 아래 설명은 한국어 파일과 같습니다.
+#
+# 가이드 본문 말고, 가이드 쪽에 보이는 나머지 말은 모두 여기 있습니다.
+# 따옴표 안의 글만 고치면 됩니다. 왼쪽 이름(title:, lead: 같은 것)과 들여쓰기는 그대로 두세요.
+# GitHub 웹에서 연필 단추로 고쳐 커밋하면 몇 분 안에 사이트에 반영됩니다.
+#
+# - 본문(장 안의 글)은 여기 없습니다. 본문은 바이노트 저장소의 docs/가이드북.md 입니다.
+# - {중괄호} 안 말은 사이트가 채워 넣는 자리입니다. 지우지 말고 위치만 옮기세요.
+# - 물결표는 쓰지 않습니다(가이드북 글 규칙과 같게).
+# - 다른 언어 파일(binote-guide.en.yaml 등)은 이 파일을 따라 맞춥니다. 문구만 고치면 번역이 뒤처져도 사이트는 만들어집니다.
+# - 카드 순서(path)와 묶음(chapters)은 이 파일 것을 다섯 언어가 같이 씁니다.
+# - 카드나 묶음을 더하거나 빼면 번역 파일도 같은 수로 맞춰야 빌드됩니다(Claude에게 맡기면 됩니다).
+
+# ── 대문 (/binote/ko/guide/) ──
+landing:
+  # 브라우저 탭과 대문 맨 위 제목
+  title: "バイノート ガイドブック"
+  # 제목 아래 회색 한 줄 결론
+  lead: "開き方からゲームに入れるまでの17章です。やりたいことを選ぶと、読む順番をつなげてご案内します。"
+  # 검색·링크 미리보기에 나오는 설명
+  description: "マビノギモバイル用MML楽譜エディタ、バイノートの使い方。音の入力・編集、MMLの書き出し、ファイル形式、ショートカット。"
+  # 카드 묶음 위 제목
+  picksTitle: "何をしに来ましたか？"
+  # 대문 아래 장 목록 위 제목
+  allTitle: "全体の目次"
+
+# ── 대문 카드: 하려는 일 ──
+# 순서대로 나옵니다. 카드를 누르면 "순서"의 첫 장으로 갑니다.
+# 순서에는 장 주소 이름을 적습니다(아래 "장" 목록의 이름). 절로 보내려면 이름 뒤에 #절이름 을 붙입니다.
+# 절 이름(#tab, #too-long)은 src/data/binote-guide-anchors.json 에 "몇 장의 몇 번째 작은 제목"으로 적혀 있습니다.
+picks:
+  - label: "はじめて使います"
+    line: "楽譜をひとつ作ってゲームに入れるまで"
+    path: [ quick-start, getting-started, screen-tour ]
+  - label: "ゲームに入れる楽譜を作りたい"
+    line: "ゲームのルール、音の入力、書き出し"
+    path: [ game-rules, entering-notes, export-mml ]
+  - label: "ギターのタブ譜で書きます"
+    line: "タブ譜で入力して編集する"
+    path: [ entering-notes#tab, editing-notes ]
+  - label: "原曲を聴きながら採譜します"
+    line: "原曲・動画、テンポ合わせ、音量"
+    path: [ reference, tempo-meter-markers, volume ]
+  - label: "MIDIや他のエディタのファイルを読み込みたい"
+    line: "読み込みとファイル形式"
+    path: [ import-midi, saving, export-mml ]
+  - label: "文字数があふれます"
+    line: "文字数合わせ、和音の統合、曲のチェック"
+    path: [ export-mml#too-long ]
+  - label: "iPad・スマートフォンで使います"
+    line: "タッチ、インストール、保存"
+    path: [ ipad-phone, getting-started, saving ]
+  - label: "うまく動きません"
+    line: "よくある質問、報告"
+    path: [ faq, report ]
+
+# ── 옆 차례 묶음 ──
+# 묶음 이름과 그 묶음에 든 장. 장마다 꼭 한 묶음에 들어 있어야 합니다.
+groups:
+  - name: "はじめに"
+    chapters: [ quick-start, getting-started, game-rules, screen-tour ]
+  - name: "楽譜を書く"
+    chapters: [ entering-notes, editing-notes, tempo-meter-markers, volume ]
+  - name: "読み込みと書き出し"
+    chapters: [ reference, export-mml, import-midi, saving ]
+  - name: "設定と機器"
+    chapters: [ settings, shortcuts, ipad-phone ]
+  - name: "ヘルプ"
+    chapters: [ faq, report ]
+
+# ── 장마다 ──
+# lead: 장 제목 아래 회색 한 줄 결론
+# summary: 대문 전체 차례에서 장 이름 아래 한 줄
+# for: (있으면) 쪽 머리의 "읽는 사람" 칩. 비우면 안 나옵니다
+chapters:
+  quick-start:
+    lead: "新しい楽譜からゲームに貼り付けるまで、7つの手順でやってみます。"
+    summary: "新しい楽譜 · 音の入力 · 再生 · 保存 · 書き出し"
+    for: ""
+  getting-started:
+    lead: "ブラウザですぐ開き、音を用意して、曲を読み込む方法です。"
+    summary: "開き方 · 最初の画面 · ファイルのドラッグ＆ドロップ · サウンドパック"
+    for: ""
+  game-rules:
+    lead: "ゲームが受け付ける上限を知っておくと、あとで直す手間が減ります。"
+    summary: "トラック数 · 文字数 · テンポの範囲 · 和音"
+    for: ""
+  screen-tour:
+    lead: "メニュー、再生、トラックパネル、ステータスバーがどこで何をするかを見ます。"
+    summary: "メニュー · 再生 · トラックパネル · ステータスバー · キーボードで使う"
+    for: ""
+  entering-notes:
+    lead: "ピアノロール、MMLエディタ、タブ譜、MIDI鍵盤のどこで入れても同じ曲に入ります。"
+    summary: "ピアノロール · MMLエディタ · タブ譜 · MIDI鍵盤"
+    for: ""
+  editing-notes:
+    lead: "選んだ音を動かし、長さを変え、曲全体をまとめて直します。"
+    summary: "選択した音を変える · 曲単位の編集 · 元に戻す"
+    for: ""
+  tempo-meter-markers:
+    lead: "テンポと拍子はイベントの行で入れ、タップテンポで原曲の速さを測ります。"
+    summary: "イベントの行 · 拍子 · タップテンポ · テンポの整理"
+    for: ""
+  volume:
+    lead: "新しく入れる音のvは入力vで、入れた音のvは音量レーンで直します。"
+    summary: "入力 v · 音量レーン"
+    for: ""
+  reference:
+    lead: "原曲や動画を楽譜と一緒に流し、聴きながら書き取ります。"
+    summary: "原曲 · 背景動画 · 一緒に使うと便利な機能"
+    for: ""
+  export-mml:
+    lead: "書き出しウィンドウで結果を確かめ、あふれる部分を直してからゲームに貼り付けます。"
+    summary: "書き出しウィンドウ · テンポの範囲 · 文字数 · 和音の統合 · 曲のチェック"
+    for: ""
+  import-midi:
+    lead: "MIDIのパートごとにどの演奏者に渡すかを選び、楽譜として読み込みます。"
+    summary: "パートの振り分け · 楽器の選択 · 読み込みの設定"
+    for: ""
+  saving:
+    lead: "長く残す曲は .mme ファイルで保存してください。自動保存は一時的な復旧用です。"
+    summary: "ファイル形式 · 保存先 · 自動保存 · 新しいバージョン"
+    for: ""
+  settings:
+    lead: "設定ウィンドウのタブごとに、何が変わるかを書いています。"
+    summary: "サウンドパック · 再生 · 画面 · 入力 · 保存 · 実験室"
+    for: ""
+  shortcuts:
+    lead: "標準のショートカット一覧です。設定で変えたり、MabiIcco 互換のキーに切り替えたりできます。"
+    summary: "標準のキー · エディタの中で · 変え方"
+    for: ""
+  ipad-phone:
+    lead: "タッチ画面での選択、消去、トラックの扱いと保存の方法です。"
+    summary: "タッチ操作 · 画面の分割 · 保存"
+    for: ""
+  faq:
+    lead: "よくいただく質問と答えです。答えが見つからなければ次の章からお知らせください。"
+    summary: "トラックの追加 · 音 · 保存 · ゲームに入れる"
+    for: ""
+  report:
+    lead: "問題や翻訳の誤りは、診断情報を付けて報告してください。"
+    summary: "報告する場所 · 診断情報のコピー"
+    for: ""
+
+# ── 쪽마다 되풀이되는 말 ──
+template:
+  # 위 줄에서 사이트 이름 옆에 붙는 문서 이름
+  docName: "バイノート ガイドブック"
+  # 장 쪽 제목 위 작은 머리말. {group} = 그 장의 묶음 이름
+  eyebrow: "バイノート ガイドブック · {group}"
+  # 대문 제목 위 작은 머리말
+  landingEyebrow: "バイノート ガイドブック"
+  # 옆 차례 맨 위 "대문으로" 줄
+  landingLink: "ガイドのトップ"
+  # 옆 차례 칸 이름(화면 낭독기용)
+  nav: "ガイドブックの目次"
+  # 오른쪽 칸 제목
+  onThisChapter: "この章の内容"
+  # 대문 오른쪽 칸 제목
+  onThisPage: "このページの内容"
+  # 쪽 끝 단추
+  prev: "前へ"
+  next: "次へ"
+  # 0장의 "이전" 단추 아래 이름
+  landingName: "ガイドのトップ"
+  # 칩. {min} = 분, {version} = 기준 판
+  readingTime: "{min}分で読めます"
+  basedOn: "{version} 基準"
+  # 카드 아래 장 순서를 잇는 표시
+  pathJoin: " → "
+  # 상자 이름표 네 개
+  boxes:
+    tip: "ひとことで言うと"
+    note: "知っておくと便利"
+    warning: "注意"
+    caution: "できないこと"
+  # 본문 끝 아랫줄. {version} = 기준 판, {date} = 가져온 날
+  footer: "ネクソン・マビノギモバイルとは関係のない、非公式の個人ファン制作ツールです。ゲーム名・楽器名・音の権利はネクソンにあります。"
+  footerSource: "バイノート {version} 基準 · {date} 取り込み"
+  # 아랫줄 끝 링크: 가이드북 원본(GitHub)으로
+  footerSourceLink: "原文を見る"

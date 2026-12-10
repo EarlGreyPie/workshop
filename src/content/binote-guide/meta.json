@@ -1,0 +1,53 @@
+{
+  "note": "바이노트 가이드북 가져오기 기록. scripts/sync-binote-guide.mjs 가 쓴다.",
+  "repo": "EarlGreyPie/BiNote",
+  "ref": "beta",
+  "label": "1.1",
+  "synced": "2026-12-10",
+  "chapters": [
+    "quick-start",
+    "getting-started",
+    "game-rules",
+    "screen-tour",
+    "entering-notes",
+    "editing-notes",
+    "tempo-meter-markers",
+    "volume",
+    "reference",
+    "export-mml",
+    "import-midi",
+    "saving",
+    "settings",
+    "shortcuts",
+    "ipad-phone",
+    "faq",
+    "report"
+  ],
+  "langs": {
+    "ko": {
+      "title": "BiNote 가이드북",
+      "tocTitle": "차례",
+      "source": "docs/가이드북.md"
+    },
+    "en": {
+      "title": "BiNote Guide",
+      "tocTitle": "Contents",
+      "source": "docs/guide/en.md"
+    },
+    "ja": {
+      "title": "BiNote ガイドブック",
+      "tocTitle": "目次",
+      "source": "docs/guide/ja.md"
+    },
+    "zh-TW": {
+      "title": "BiNote 使用指南",
+      "tocTitle": "目錄",
+      "source": "docs/guide/zh-TW.md"
+    },
+    "zh-Hans": {
+      "title": "BiNote 使用指南",
+      "tocTitle": "目录",
+      "source": "docs/guide/zh-Hans.md"
+    }
+  }
+}

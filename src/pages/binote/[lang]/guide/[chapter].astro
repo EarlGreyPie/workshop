@@ -1,0 +1,72 @@
+---
+/* 바이노트 가이드북 장 한 쪽 (설계 2-4). 본문은 가이드북에서 가져온 글, 나머지 말은 문구 파일. */
+import Base from '../../../../layouts/Base.astro';
+import { LANGS, type Lang } from '../../../../i18n/langs';
+import { CHAPTERS, GUIDE_META, GUIDE_TEXT, chapterUrl, chaptersFor, fill } from '../../../../lib/binoteGuide';
+import { guideNav } from '../../../../lib/guideNav';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => CHAPTERS.map((chapter) => ({ params: { lang, chapter } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const slug = Astro.params.chapter as string;
+const text = GUIDE_TEXT[lang];
+const tpl = text.template;
+const chapters = chaptersFor(lang);
+const index = chapters.findIndex((c) => c.slug === slug);
+const chapter = chapters[index];
+const info = text.chapters[slug];
+const group = text.groups.find((g) => g.chapters.includes(slug))!;
+const prev = index > 0 ? chapters[index - 1] : undefined;
+const next = chapters[index + 1];
+const langUrls = Object.fromEntries(LANGS.map((l) => [l, chapterUrl(l, slug)])) as Record<Lang, string>;
+const version = GUIDE_META.label;
+const sourceUrl = `https://github.com/${GUIDE_META.repo}/blob/${GUIDE_META.ref}/${GUIDE_META.langs[lang].source}`;
+---
+<Base
+  lang={lang}
+  title={`${chapter.title} · ${tpl.docName}`}
+  description={info.lead}
+  accent="binote"
+  surface="read"
+  langUrls={langUrls}
+  docName={{ label: tpl.docName, href: chapterUrl(lang) }}
+  nav={guideNav(lang, slug)}
+  aside={{ title: tpl.onThisChapter, items: chapter.sections }}
+>
+  <header class="doc-head">
+    <p class="doc-eyebrow"><span class="dot dot-binote" aria-hidden="true"></span>{fill(tpl.eyebrow, { group: group.name })}</p>
+    <h1><span class="doc-num">{chapter.num}</span>{chapter.title}</h1>
+    {info.lead && <p class="doc-lead">{info.lead}</p>}
+    <p class="doc-chips">
+      <span class="chip">{fill(tpl.readingTime, { min: chapter.minutes })}</span>
+      {info.for && <span class="chip">{info.for}</span>}
+      <span class="chip">{fill(tpl.basedOn, { version })}</span>
+    </p>
+  </header>
+
+  <div class="doc-body" set:html={chapter.html} />
+
+  <nav class="doc-pager" aria-label={`${tpl.prev} / ${tpl.next}`}>
+    <a class="doc-pager-prev" href={prev ? chapterUrl(lang, prev.slug) : chapterUrl(lang)} rel="prev">
+      <span class="doc-pager-dir">← {tpl.prev}</span>
+      <span class="doc-pager-name">{prev ? prev.title : tpl.landingName}</span>
+    </a>
+    {
+      next && (
+        <a class="doc-pager-next" href={chapterUrl(lang, next.slug)} rel="next">
+          <span class="doc-pager-dir">{tpl.next} →</span>
+          <span class="doc-pager-name">{next.title}</span>
+        </a>
+      )
+    }
+  </nav>
+
+  <footer class="doc-foot">
+    <p>{tpl.footer}</p>
+    <p>
+      {fill(tpl.footerSource, { version, date: GUIDE_META.synced })}{' · '}<a href={sourceUrl}>{tpl.footerSourceLink}</a>
+    </p>
+  </footer>
+</Base>

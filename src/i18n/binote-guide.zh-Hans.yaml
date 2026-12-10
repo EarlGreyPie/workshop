@@ -1,0 +1,182 @@
+# 바이노트 가이드 쪽 문구 (간체 중국어, zh-Hans). 한국어 파일(binote-guide.ko.yaml)을 따라 맞춘 번역입니다.
+# 아래 설명은 한국어 파일과 같습니다.
+#
+# 가이드 본문 말고, 가이드 쪽에 보이는 나머지 말은 모두 여기 있습니다.
+# 따옴표 안의 글만 고치면 됩니다. 왼쪽 이름(title:, lead: 같은 것)과 들여쓰기는 그대로 두세요.
+# GitHub 웹에서 연필 단추로 고쳐 커밋하면 몇 분 안에 사이트에 반영됩니다.
+#
+# - 본문(장 안의 글)은 여기 없습니다. 본문은 바이노트 저장소의 docs/가이드북.md 입니다.
+# - {중괄호} 안 말은 사이트가 채워 넣는 자리입니다. 지우지 말고 위치만 옮기세요.
+# - 물결표는 쓰지 않습니다(가이드북 글 규칙과 같게).
+# - 다른 언어 파일(binote-guide.en.yaml 등)은 이 파일을 따라 맞춥니다. 문구만 고치면 번역이 뒤처져도 사이트는 만들어집니다.
+# - 카드 순서(path)와 묶음(chapters)은 이 파일 것을 다섯 언어가 같이 씁니다.
+# - 카드나 묶음을 더하거나 빼면 번역 파일도 같은 수로 맞춰야 빌드됩니다(Claude에게 맡기면 됩니다).
+
+# ── 대문 (/binote/ko/guide/) ──
+landing:
+  # 브라우저 탭과 대문 맨 위 제목
+  title: "BiNote 使用指南"
+  # 제목 아래 회색 한 줄 결론
+  lead: "从打开方法到放进游戏，共 17 章。选择想做的事，就会帮你串起阅读顺序。"
+  # 검색·링크 미리보기에 나오는 설명
+  description: "《玛奇 Mobile》MML 乐谱编辑器 BiNote 的使用说明：输入与修改音符、导出 MML、文件格式、快捷键。"
+  # 카드 묶음 위 제목
+  picksTitle: "你想做什么？"
+  # 대문 아래 장 목록 위 제목
+  allTitle: "完整目录"
+
+# ── 대문 카드: 하려는 일 ──
+# 순서대로 나옵니다. 카드를 누르면 "순서"의 첫 장으로 갑니다.
+# 순서에는 장 주소 이름을 적습니다(아래 "장" 목록의 이름). 절로 보내려면 이름 뒤에 #절이름 을 붙입니다.
+# 절 이름(#tab, #too-long)은 src/data/binote-guide-anchors.json 에 "몇 장의 몇 번째 작은 제목"으로 적혀 있습니다.
+picks:
+  - label: "第一次使用"
+    line: "从做出一份乐谱到放进游戏"
+    path: [ quick-start, getting-started, screen-tour ]
+  - label: "想做放进游戏的乐谱"
+    line: "游戏规则、输入音符、导出"
+    path: [ game-rules, entering-notes, export-mml ]
+  - label: "用吉他指法谱写"
+    line: "用指法谱输入与修改"
+    path: [ entering-notes#tab, editing-notes ]
+  - label: "边听原曲边扒谱"
+    line: "原曲和视频、对齐速度、音量"
+    path: [ reference, tempo-meter-markers, volume ]
+  - label: "导入 MIDI 或其他编辑器的文件"
+    line: "导入与文件格式"
+    path: [ import-midi, saving, export-mml ]
+  - label: "字数超出了"
+    line: "调整字数、和弦合并、乐曲检查"
+    path: [ export-mml#too-long ]
+  - label: "在 iPad 和手机上使用"
+    line: "触控、安装、保存"
+    path: [ ipad-phone, getting-started, saving ]
+  - label: "有东西用不了"
+    line: "常见问题、反馈"
+    path: [ faq, report ]
+
+# ── 옆 차례 묶음 ──
+# 묶음 이름과 그 묶음에 든 장. 장마다 꼭 한 묶음에 들어 있어야 합니다.
+groups:
+  - name: "开始"
+    chapters: [ quick-start, getting-started, game-rules, screen-tour ]
+  - name: "写乐谱"
+    chapters: [ entering-notes, editing-notes, tempo-meter-markers, volume ]
+  - name: "导入与导出"
+    chapters: [ reference, export-mml, import-midi, saving ]
+  - name: "设置与设备"
+    chapters: [ settings, shortcuts, ipad-phone ]
+  - name: "帮助"
+    chapters: [ faq, report ]
+
+# ── 장마다 ──
+# lead: 장 제목 아래 회색 한 줄 결론
+# summary: 대문 전체 차례에서 장 이름 아래 한 줄
+# for: (있으면) 쪽 머리의 "읽는 사람" 칩. 비우면 안 나옵니다
+chapters:
+  quick-start:
+    lead: "从新乐谱到粘贴进游戏，跟着七个步骤做。"
+    summary: "新乐谱 · 输入音符 · 播放 · 保存 · 导出"
+    for: ""
+  getting-started:
+    lead: "在浏览器里直接打开、准备声音、载入乐曲的方法。"
+    summary: "打开方法 · 开始界面 · 拖放文件 · 音色包"
+    for: ""
+  game-rules:
+    lead: "先了解游戏接受的上限，之后就能少改很多。"
+    summary: "音轨数 · 字数 · 速度范围 · 和弦"
+    for: ""
+  screen-tour:
+    lead: "看看菜单、播放、音轨面板、状态栏在哪里、做什么。"
+    summary: "菜单 · 播放 · 音轨面板 · 状态栏 · 用键盘操作"
+    for: ""
+  entering-notes:
+    lead: "无论在钢琴卷帘、MML 编辑器、指法谱还是 MIDI 键盘输入，都会进到同一首曲子。"
+    summary: "钢琴卷帘 · MML 编辑器 · 指法谱 · MIDI 键盘"
+    for: ""
+  editing-notes:
+    lead: "移动所选的音、改变长度，或一次修改整首曲子。"
+    summary: "修改所选音符 · 以乐曲为单位编辑 · 撤销"
+    for: ""
+  tempo-meter-markers:
+    lead: "在事件行加入速度与拍号，用敲击测速量出原曲的速度。"
+    summary: "事件行 · 拍号 · 敲击测速 · 整理速度"
+    for: ""
+  volume:
+    lead: "新输入音符的 v 用输入 v 设定，已输入音符的 v 在音量栏修改。"
+    summary: "输入 v · 音量栏"
+    for: ""
+  reference:
+    lead: "让原曲或视频和乐谱一起播放，边听边记下来。"
+    summary: "原曲 · 背景视频 · 搭配使用"
+    for: ""
+  export-mml:
+    lead: "在导出窗口确认结果，修正超出的部分后粘贴进游戏。"
+    summary: "导出窗口 · 速度范围 · 字数 · 和弦合并 · 乐曲检查"
+    for: ""
+  import-midi:
+    lead: "为每个 MIDI 声部选择交给哪位演奏者，再导入成乐谱。"
+    summary: "分配声部 · 选择乐器 · 导入设置"
+    for: ""
+  saving:
+    lead: "要长期保留的曲子请存成 .mme 文件。自动保留只用于临时恢复。"
+    summary: "文件格式 · 保存位置 · 自动保留 · 新版本"
+    for: ""
+  settings:
+    lead: "设置窗口每个分页会改变什么。"
+    summary: "音色包 · 播放 · 界面 · 输入 · 保存 · 实验室"
+    for: ""
+  shortcuts:
+    lead: "默认快捷键一览。可在设置中修改，或切换为 MabiIcco 兼容按键。"
+    summary: "默认按键 · 编辑器内 · 修改方法"
+    for: ""
+  ipad-phone:
+    lead: "在触摸屏上选择、删除、处理音轨与保存的方法。"
+    summary: "触控操作 · 分屏 · 保存"
+    for: ""
+  faq:
+    lead: "常见的问题与回答。找不到答案的话，请在下一章告诉我们。"
+    summary: "添加音轨 · 声音 · 保存 · 放进游戏"
+    for: ""
+  report:
+    lead: "反馈问题或翻译错误时，请附上诊断信息。"
+    summary: "反馈渠道 · 复制诊断信息"
+    for: ""
+
+# ── 쪽마다 되풀이되는 말 ──
+template:
+  # 위 줄에서 사이트 이름 옆에 붙는 문서 이름
+  docName: "BiNote 使用指南"
+  # 장 쪽 제목 위 작은 머리말. {group} = 그 장의 묶음 이름
+  eyebrow: "BiNote 使用指南 · {group}"
+  # 대문 제목 위 작은 머리말
+  landingEyebrow: "BiNote 使用指南"
+  # 옆 차례 맨 위 "대문으로" 줄
+  landingLink: "指南首页"
+  # 옆 차례 칸 이름(화면 낭독기용)
+  nav: "指南目录"
+  # 오른쪽 칸 제목
+  onThisChapter: "本章内容"
+  # 대문 오른쪽 칸 제목
+  onThisPage: "本页内容"
+  # 쪽 끝 단추
+  prev: "上一章"
+  next: "下一章"
+  # 0장의 "이전" 단추 아래 이름
+  landingName: "指南首页"
+  # 칩. {min} = 분, {version} = 기준 판
+  readingTime: "阅读约 {min} 分钟"
+  basedOn: "以 {version} 为准"
+  # 카드 아래 장 순서를 잇는 표시
+  pathJoin: " → "
+  # 상자 이름표 네 개
+  boxes:
+    tip: "简单来说"
+    note: "补充说明"
+    warning: "注意"
+    caution: "不能做的事"
+  # 본문 끝 아랫줄. {version} = 기준 판, {date} = 가져온 날
+  footer: "与 Nexon、《玛奇 Mobile》无关的非官方个人粉丝自制工具。游戏名称、乐器名称与声音的权利属于 Nexon。"
+  footerSource: "以 BiNote {version} 为准 · {date} 导入"
+  # 아랫줄 끝 링크: 가이드북 원본(GitHub)으로
+  footerSourceLink: "查看原文"
