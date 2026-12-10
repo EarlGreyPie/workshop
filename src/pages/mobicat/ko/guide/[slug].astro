@@ -1,0 +1,69 @@
+---
+/*
+ * 모비캣 가이드북 한 장. 글은 src/content/mobicat-guide/{slug}.md (원본 MOBICAT_Releases/guide/), 틀 글은 src/mobicat-guide/text.mjs.
+ */
+import GuideLayout from '../../../../mobicat-guide/GuideLayout.astro';
+import { loadGuide, readingMinutes, type Chapter } from '../../../../mobicat-guide/chapters';
+import { renderGuideMarkdown } from '../../../../mobicat-guide/markdown.mjs';
+import { SOURCE_DIR, SOURCE_REPO, TEXT, fill } from '../../../../mobicat-guide/text.mjs';
+
+export async function getStaticPaths() {
+  const { chapters } = await loadGuide();
+  return chapters.map((c) => ({ params: { slug: c.slug } }));
+}
+
+const { slug } = Astro.params;
+const guide = await loadGuide();
+const index = guide.chapters.findIndex((c) => c.slug === slug);
+const chapter = guide.chapters[index] as Chapter;
+const prev = guide.chapters[index - 1];
+const next = guide.chapters[index + 1];
+const { html, headings } = renderGuideMarkdown(chapter.entry.body ?? '');
+
+const data = chapter.entry.data;
+const title = data.title ?? chapter.name;
+const lead = data.lead ?? chapter.summary;
+const kicker = chapter.num && chapter.num !== '★' ? fill(TEXT.kicker, { group: chapter.group, num: fill(TEXT.chapterNumber, { n: chapter.num }) }) : chapter.group;
+const sections = headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text }));
+const minutes = readingMinutes(chapter.entry.body);
+const fileName = chapter.entry.fileName;
+---
+<GuideLayout title={`${title} · ${TEXT.guideName}`} description={lead} groups={guide.groups} current={chapter.slug} sections={sections} url={Astro.url.pathname}>
+  <header class="g-head">
+    <p class="g-kicker">{kicker}</p>
+    <h1>{title}</h1>
+    {lead && <p class="g-lead">{lead}</p>}
+    <p class="g-meta">
+      <span class="chip">{fill(TEXT.readingTime, { n: minutes })}</span>
+      {chapter.reader && <span class="chip">{fill(TEXT.reader, { reader: chapter.reader })}</span>}
+      {guide.baseVersion && <span class="chip">{guide.baseVersion}</span>}
+    </p>
+  </header>
+
+  <div class="g-body">
+    <Fragment set:html={html} />
+  </div>
+
+  <nav class="g-pn" aria-label={`${TEXT.prev} / ${TEXT.next}`}>
+    <a class="g-pn-prev" href={prev?.href ?? '/mobicat/ko/guide/'} rel="prev">
+      <small>← {TEXT.prev}</small>
+      <b>{prev ? prev.name : TEXT.tocHome}</b>
+    </a>
+    {
+      next && (
+        <a class="g-pn-next" href={next.href} rel="next">
+          <small>{TEXT.next} →</small>
+          <b>{next.name}</b>
+        </a>
+      )
+    }
+  </nav>
+
+  <footer class="g-foot">
+    <p>{TEXT.footer}</p>
+    <p>
+      {[guide.baseVersion, guide.copiedOn].filter(Boolean).join(' · ')}
+      {' · '}<a href={`${SOURCE_REPO}/blob/main/${SOURCE_DIR}/${fileName}`}>{TEXT.editSource}</a>
+    </p>
+  </footer>
+</GuideLayout>

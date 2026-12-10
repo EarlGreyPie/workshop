@@ -26,6 +26,9 @@ importers:
       pretendard-jp:
         specifier: 1.3.9
         version: 1.3.9
+      satteri:
+        specifier: 0.11.7
+        version: 0.11.7
 
 packages:
 

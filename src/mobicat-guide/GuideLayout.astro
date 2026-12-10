@@ -1,0 +1,125 @@
+---
+/*
+ * 모비캣 가이드북 한 쪽의 틀: 공통 Base(아이보리 읽는 판) + 왼쪽 장 차례 + 본문 + 오른쪽 "이 장에서".
+ * 모양 규칙: 공통 UI 규격 부록 "가이드 · 읽는 쪽"(mobicat-dev dev docs/ui-standard/guide-page.md).
+ */
+import Base from '../layouts/Base.astro';
+import { LANGS, type Lang } from '../i18n/langs';
+import { GUIDE_DRAFT, TEXT } from './text.mjs';
+import type { Group } from './chapters';
+import './guide.css';
+
+interface Props {
+  title: string;
+  description: string;
+  groups: Group[];
+  /** 지금 쪽의 장 slug. 대문이면 없음. */
+  current?: string;
+  /** 오른쪽 "이 장에서"에 걸 절(h2) */
+  sections?: { slug: string; text: string }[];
+  url: string;
+}
+const { title, description, groups, current, sections = [], url } = Astro.props;
+const langUrls = Object.fromEntries(LANGS.map((l) => [l, url])) as Record<Lang, string>;
+const hasAside = sections.length > 1;
+---
+<Base lang="ko" title={title} description={description} accent="mobicat" surface="read" koreanOnly langUrls={langUrls} tocLabel={TEXT.tocLabel}>
+  {GUIDE_DRAFT && <meta slot="head" name="robots" content="noindex" />}
+  <Fragment slot="toc">
+    <a class="g-toc-back" href="/mobicat/ko/">← {TEXT.tocBack}</a>
+    <a class:list={['g-toc-home', { current: !current }]} href="/mobicat/ko/guide/" aria-current={!current ? 'page' : undefined}>
+      {TEXT.guideName}
+    </a>
+    {
+      groups.map((g) => (
+        <>
+          <p class="toc-label">{g.name}</p>
+          <ul class="g-toc-list">
+            {g.chapters.map((c) => (
+              <li>
+                <a href={c.href} class:list={{ current: c.slug === current }} aria-current={c.slug === current ? 'page' : undefined}>
+                  <span class="g-toc-num" aria-hidden={c.num ? undefined : 'true'}>{c.num}</span>
+                  <span>{c.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))
+    }
+  </Fragment>
+
+  <div class:list={['guide-layout', { 'has-aside': hasAside }]}>
+    <article class="guide-article">
+      {GUIDE_DRAFT && <p class="notice g-draft">{TEXT.draftNotice}</p>}
+      <slot />
+    </article>
+    {
+      hasAside && (
+        <nav class="g-aside" aria-label={TEXT.onThisChapter}>
+          <p class="g-aside-label">{TEXT.onThisChapter}</p>
+          {sections.map((s) => (
+            <a href={`#${s.slug}`} data-section={s.slug}>
+              {s.text}
+            </a>
+          ))}
+        </nav>
+      )
+    }
+  </div>
+  <div class="g-zoom" data-zoom-layer hidden>
+    <button class="icon-button g-zoom-close" type="button" aria-label={TEXT.zoomClose}>✕</button>
+    <img alt="" />
+  </div>
+
+  <script>
+    // 그림 누르면 크게(Esc · 바깥 누름으로 닫힘)
+    const layer = document.querySelector<HTMLElement>('[data-zoom-layer]');
+    const big = layer?.querySelector('img');
+    let opener: HTMLElement | null = null;
+    function close() {
+      if (!layer || layer.hidden) return;
+      layer.hidden = true;
+      opener?.focus();
+    }
+    document.querySelectorAll<HTMLImageElement>('img[data-zoom]').forEach((img) => {
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      const open = () => {
+        if (!layer || !big) return;
+        big.src = img.currentSrc || img.src;
+        big.alt = img.alt;
+        opener = img;
+        layer.hidden = false;
+        layer.querySelector('button')?.focus();
+      };
+      img.addEventListener('click', open);
+      img.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open();
+        }
+      });
+    });
+    layer?.addEventListener('click', close);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    // 이 장에서: 지금 읽는 절 표시
+    const links = new Map<string, HTMLElement>();
+    document.querySelectorAll<HTMLElement>('.g-aside a[data-section]').forEach((a) => links.set(a.dataset.section ?? '', a));
+    if (links.size > 0) {
+      const heads = [...links.keys()].map((id) => document.getElementById(id)).filter((h): h is HTMLElement => h !== null);
+      const mark = () => {
+        const line = 120;
+        let currentId = heads[0]?.id;
+        for (const h of heads) if (h.getBoundingClientRect().top <= line) currentId = h.id;
+        links.forEach((a, id) => a.classList.toggle('on', id === currentId));
+      };
+      mark();
+      addEventListener('scroll', mark, { passive: true });
+      addEventListener('resize', mark);
+    }
+  </script>
+</Base>
