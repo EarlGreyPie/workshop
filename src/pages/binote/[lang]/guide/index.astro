@@ -1,0 +1,104 @@
+---
+/* 바이노트 가이드북 대문 (설계 2-3): 하려는 일 고르기 + 전체 차례. 말은 모두 문구 파일에서 읽는다. */
+import Base from '../../../../layouts/Base.astro';
+import Icon from '../../../../components/Icon.astro';
+import { LANGS, type Lang } from '../../../../i18n/langs';
+import { GUIDE_META, GUIDE_TEXT, chapterUrl, chaptersFor, fill, pickHref } from '../../../../lib/binoteGuide';
+import { guideNav } from '../../../../lib/guideNav';
+import anchors from '../../../../data/binote-guide-anchors.json';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const text = GUIDE_TEXT[lang];
+const tpl = text.template;
+const chapters = chaptersFor(lang);
+const bySlug = new Map(chapters.map((c) => [c.slug, c]));
+const langUrls = Object.fromEntries(LANGS.map((l) => [l, chapterUrl(l)])) as Record<Lang, string>;
+const version = GUIDE_META.label;
+const sourceUrl = `https://github.com/${GUIDE_META.repo}/blob/${GUIDE_META.ref}/${GUIDE_META.langs[lang].source}`;
+
+/** 카드 아래 장 순서 한 칸의 이름: 장 번호 + 장 이름(절로 보내면 그 절 이름) */
+function stepName(step: string): string {
+  const [slug, anchor] = step.split('#');
+  const c = bySlug.get(slug)!;
+  if (!anchor) return `${c.num} ${c.title}`;
+  return `${c.num} ${c.title} › ${anchorLabels.get(step) ?? ''}`.trim();
+}
+const anchorLabels = new Map(
+  Object.entries(anchors as Record<string, [string, number]>).map(([name, [slug, n]]) => [
+    `${slug}#${name}`,
+    bySlug.get(slug)!.sections[n - 1]?.label,
+  ]),
+);
+---
+<Base
+  lang={lang}
+  title={text.landing.title}
+  description={text.landing.description}
+  accent="binote"
+  surface="read"
+  langUrls={langUrls}
+  docName={{ label: tpl.docName, href: chapterUrl(lang) }}
+  nav={guideNav(lang)}
+  aside={{
+    title: tpl.onThisPage,
+    items: [
+      { id: 'picks', label: text.landing.picksTitle },
+      { id: 'all', label: text.landing.allTitle },
+    ],
+  }}
+>
+  <header class="doc-head">
+    <p class="doc-eyebrow"><span class="dot dot-binote" aria-hidden="true"></span>{tpl.landingEyebrow}</p>
+    <h1>{text.landing.title}</h1>
+    <p class="doc-lead">{text.landing.lead}</p>
+    <p class="doc-chips">
+      <span class="chip">{fill(tpl.basedOn, { version })}</span>
+    </p>
+  </header>
+
+  <h2 id="picks" class="doc-section-title">{text.landing.picksTitle}</h2>
+  <ul class="doc-picks">
+    {
+      text.picks.map((p) => (
+        <li>
+          <a class="doc-pick" href={pickHref(lang, p.path[0])}>
+            <span class="doc-pick-label">
+              {p.label}
+              <Icon name="arrow-right" size={16} />
+            </span>
+            <span class="doc-pick-line">{p.line}</span>
+            <span class="doc-pick-path">{p.path.map(stepName).join(tpl.pathJoin)}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 id="all" class="doc-section-title">{text.landing.allTitle}</h2>
+  <ol class="doc-all">
+    {
+      chapters.map((c) => (
+        <li>
+          <a href={chapterUrl(lang, c.slug)}>
+            <span class="doc-all-num">{c.num}</span>
+            <span class="doc-all-text">
+              <span class="doc-all-title">{c.title}</span>
+              <span class="doc-all-summary">{text.chapters[c.slug].summary}</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+
+  <footer class="doc-foot">
+    <p>{tpl.footer}</p>
+    <p>
+      {fill(tpl.footerSource, { version, date: GUIDE_META.synced })}{' · '}<a href={sourceUrl}>{tpl.footerSourceLink}</a>
+    </p>
+  </footer>
+</Base>

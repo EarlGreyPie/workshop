@@ -13,6 +13,7 @@
 | `/` | 기억된 언어, 없으면 브라우저 언어의 대문으로 보냄 |
 | `/{언어}/` | 대문 (ko, en, ja, zh-TW, zh-Hans) |
 | `/binote/{언어}/` | 바이노트 소개 (5개 언어). 앱은 `binote.pages.dev`에 그대로 두고 링크만 건다 |
+| `/binote/{언어}/guide/` | 바이노트 가이드북 대문, `/binote/{언어}/guide/{장}/` 장마다 한 쪽 (5개 언어) |
 | `/mobicat/ko/` | 모비캣 소개 (한국어). 설치 파일은 올리지 않고 배포 페이지로 잇는다 |
 | `/basic-scriptor/ko/` | 베이직 스크립터 "준비 중" |
 
@@ -24,7 +25,7 @@
 | --- | --- | --- |
 | `src/layouts/`, `src/styles/`, `src/components/` | 공통 틀 (위 줄, 왼쪽 차례, 아랫줄) | 바이노트 프로젝트 |
 | `src/pages/[lang]/`, `src/i18n/hub.ts`, `src/data/hero.json` | 대문 | 바이노트 프로젝트 |
-| `src/pages/binote/`, `src/i18n/binote.ts`, `public/binote/` | 바이노트 | 바이노트 프로젝트 |
+| `src/pages/binote/`, `src/i18n/binote.ts`, `src/i18n/binote-guide.*.yaml`, `src/content/binote-guide/`, `src/lib/binoteGuide.ts`, `scripts/sync-binote-guide.mjs`, `public/binote/` | 바이노트 | 바이노트 프로젝트 |
 | `src/pages/mobicat/`, `public/mobicat/` | 모비캣 | 모비캣 프로젝트 |
 | `src/pages/basic-scriptor/` | 베이직 스크립터 | 베이직 스크립터가 공개될 때 |
 
@@ -74,3 +75,12 @@ GitHub Actions는 쓰지 않는다. 빌드와 PR 미리 보기는 Cloudflare Pag
 - 가이드 글과 그림: © EarlGreyPie. 각 프로그램의 이용 안내를 따른다. 대문 그림도 EarlGreyPie 것이다.
 - 바이노트 소개 글은 바이노트 저장소(GPL-3.0-only)의 README에서 옮겼다.
 - 글꼴 Pretendard GOV · Pretendard JP(일본어) · Noto Sans TC/SC(중국어) (모두 OFL 1.1), 아이콘 Lucide(ISC): [`public/licenses/third-party.txt`](public/licenses/third-party.txt).
+
+## 바이노트 가이드북
+
+본문 원본은 바이노트 공개 저장소의 `docs/가이드북.md`, `docs/guide/{언어}.md` 다. 사이트에서 본문을 직접 고치지 않는다.
+
+- **가져오기**: `node scripts/sync-binote-guide.mjs --ref beta --label 1.1` (정식판 공개 날에는 `--ref` 에 그 판의 태그). 큰 제목(##)마다 잘라 `src/content/binote-guide/{언어}/{장}.md` 와 `meta.json` 을 새로 쓴다. 다섯 언어의 제목 수가 다르면 멈춘다. 장이 늘면 스크립트의 `CHAPTER_SLUGS` 와 문구 파일에 더한다.
+- **문구 파일**: 본문 말고 가이드 쪽에 보이는 말(대문 카드, 묶음 이름, 장마다 한 줄 결론과 요약, 이전·다음 같은 틀 말)은 모두 `src/i18n/binote-guide.ko.yaml` 하나에 있다. 번역 4개는 한국어 파일을 따라 맞춘다. 열쇠나 `{자리}` 가 어긋나거나 없는 장을 가리키면 빌드가 멈춘다(공방은 Actions가 없어 Cloudflare 빌드가 검사 자리다).
+- **절로 바로 보내기**: 언어와 무관한 절 이름표는 `src/data/binote-guide-anchors.json` 에 `[장, 몇 번째 작은 제목]` 으로 적는다.
+- **모양**: 상자 넷 · 단계 목록 · 표 카드 접힘 · 이전/다음 · 대문 카드는 `site.css` 의 `doc-*` 공용 모양이다(공통 UI 규격 부록 초안 "가이드 · 읽는 쪽"). 다른 프로그램 가이드도 그대로 쓴다. md 표기는 GitHub 알림(`> [!TIP]` 쉽게 말하면, `[!NOTE]`·`[!IMPORTANT]` 알아 두기, `[!WARNING]` 주의, `[!CAUTION]` 안 되는 것), 번호 목록 = 단계 목록.

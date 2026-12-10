@@ -29,6 +29,20 @@ export interface TocItem {
   id: string;
   label: string;
 }
+/** 긴 문서(가이드북)의 왼쪽 차례: 맨 위 줄(대문) + 묶음마다 장 목록 */
+export interface NavLink {
+  href: string;
+  label: string;
+  /** 앞에 붙는 장 번호(고정폭 숫자). 없으면 비운다 */
+  num?: string;
+  current?: boolean;
+}
+export interface DocNav {
+  /** 화면 낭독기용 칸 이름 */
+  label: string;
+  top?: NavLink;
+  groups: { name: string; links: NavLink[] }[];
+}
 
 interface Props {
   /** 이 쪽 글의 언어 */
@@ -48,11 +62,32 @@ interface Props {
   hero?: boolean;
   /** 밝은 테마의 바탕 판. show = 회색(대문 · 프로그램 소개), read = 아이보리(가이드 본문 · 목록) */
   surface?: 'show' | 'read';
+  /** 긴 문서 쪽: 위 줄에서 사이트 이름 옆에 붙는 문서 이름(`공방 / 바이노트 가이드북`) */
+  docName?: { label: string; href: string };
+  /** 긴 문서 쪽의 왼쪽 차례(장 목록). 주면 toc 대신 이것을 왼쪽 칸에 둔다 */
+  nav?: DocNav;
+  /** 긴 문서 쪽의 오른쪽 `이 장에서`(1280 이상에서만 보임) */
+  aside?: { title: string; items: TocItem[] };
 }
 
-const { lang, title, description, accent = 'none', toc, langUrls, koreanOnly = false, wide = false, hero = false, surface = 'show' } = Astro.props;
+const {
+  lang,
+  title,
+  description,
+  accent = 'none',
+  toc,
+  langUrls,
+  koreanOnly = false,
+  wide = false,
+  hero = false,
+  surface = 'show',
+  docName,
+  nav,
+  aside,
+} = Astro.props;
 const t = COMMON[lang];
-const hasToc = toc !== undefined && toc.length > 0;
+const hasToc = nav !== undefined || (toc !== undefined && toc.length > 0);
+const hasAside = aside !== undefined && aside.items.length > 0;
 const site = Astro.site ?? new URL('https://earlgreypie.pages.dev/');
 const canonical = new URL(Astro.url.pathname, site).href;
 const pageTitle = title === t.siteName ? title : `${title} · ${t.siteName}`;
@@ -155,7 +190,7 @@ const homeLabels = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].home]));
     <style set:html={fontFaces}></style>
     {langFontsUrl && <link rel="stylesheet" href={langFontsUrl} />}
   </head>
-  <body class:list={['page', { 'has-toc': hasToc, wide, 'has-hero': hero }]}>
+  <body class:list={['page', { 'has-toc': hasToc, 'has-aside': hasAside, 'has-doc-nav': nav !== undefined, wide, 'has-hero': hero }]}>
     <a class="skip-link" href="#main">{t.skipToContent}</a>
     <header class="topbar">
       {
@@ -174,6 +209,14 @@ const homeLabels = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].home]));
         )
       }
       <a class="site-name" href={`/${lang}/`} data-home-link>{t.siteName}</a>
+      {
+        docName && (
+          <>
+            <span class="doc-name-sep" aria-hidden="true">/</span>
+            <a class="doc-name" href={docName.href}>{docName.label}</a>
+          </>
+        )
+      }
       <div class="topbar-tools">
         <label class="lang-picker">
           <span class="visually-hidden">{t.language}</span>
@@ -208,7 +251,44 @@ const homeLabels = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].home]));
 
     <div class="shell">
       {
-        hasToc && (
+        nav && (
+          <>
+            <nav class="toc doc-nav" id="toc" aria-label={nav.label}>
+              {nav.top && (
+                <ul class="doc-nav-top">
+                  <li>
+                    <a
+                      href={nav.top.href}
+                      class:list={{ current: nav.top.current }}
+                      aria-current={nav.top.current ? 'page' : undefined}
+                    >
+                      {nav.top.label}
+                    </a>
+                  </li>
+                </ul>
+              )}
+              {nav.groups.map((g) => (
+                <>
+                  <p class="toc-label">{g.name}</p>
+                  <ul>
+                    {g.links.map((l) => (
+                      <li>
+                        <a href={l.href} class:list={{ current: l.current }} aria-current={l.current ? 'page' : undefined}>
+                          <span class="doc-nav-num">{l.num}</span>
+                          <span>{l.label}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ))}
+            </nav>
+            <div class="toc-scrim" data-toc-scrim hidden />
+          </>
+        )
+      }
+      {
+        hasToc && !nav && toc && (
           <>
             <nav class="toc" id="toc" aria-label={t.onThisPage}>
               <p class="toc-label">{t.programs}</p>
@@ -250,6 +330,22 @@ const homeLabels = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].home]));
         }
         <slot />
       </main>
+      {
+        hasAside && aside && (
+          <nav class="doc-aside" aria-label={aside.title}>
+            <p class="toc-label">{aside.title}</p>
+            <ul>
+              {aside.items.map((item) => (
+                <li>
+                  <a href={`#${item.id}`} data-aside-link={item.id}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
     </div>
 
     <footer class="footer">
@@ -394,6 +490,39 @@ const homeLabels = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].home]));
               tocToggle.focus();
             }
           });
+        }
+
+        // 오른쪽 `이 장에서`: 지금 읽는 절 표시. 위 줄 바로 아래를 지난 마지막 절이 지금 절이다.
+        var asideLinks = document.querySelectorAll('[data-aside-link]');
+        if (asideLinks.length) {
+          var targets = [];
+          asideLinks.forEach(function (a) {
+            var el = document.getElementById(a.getAttribute('data-aside-link'));
+            if (el) targets.push({ link: a, el: el });
+          });
+          var ticking = false;
+          function mark() {
+            ticking = false;
+            var line = parseFloat(getComputedStyle(root).scrollPaddingTop) || 80;
+            var current = targets[0];
+            for (var i = 0; i < targets.length; i++) {
+              if (targets[i].el.getBoundingClientRect().top - line <= 8) current = targets[i];
+            }
+            // 맨 아래까지 내리면 마지막 절
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = targets[targets.length - 1];
+            targets.forEach(function (x) {
+              x.link.classList.toggle('current', x === current);
+              if (x === current) x.link.setAttribute('aria-current', 'location');
+              else x.link.removeAttribute('aria-current');
+            });
+          }
+          window.addEventListener('scroll', function () {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(mark);
+            }
+          }, { passive: true });
+          mark();
         }
       })();
     </script>

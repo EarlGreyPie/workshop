@@ -21,12 +21,12 @@ export const BINOTE = {
   issues: `${BINOTE_REPO}/issues/new/choose`,
   betaIssue: `${BINOTE_REPO}/issues/new?template=beta.yml`,
   license: `${BINOTE_REPO}/blob/main/LICENSE`,
-  /** 2단계에서 공방 안 가이드 쪽으로 바꾼다. 지금은 공개 저장소의 가이드북으로 잇는다. */
+  /** 공방 안 가이드북 대문(2단계, 1.1.0 과 같이 연다). 원본 md 는 저장소 docs/ 에 그대로 있다. */
   guide: {
-    ko: `${BINOTE_REPO}/blob/main/docs/${encodeURIComponent('가이드북')}.md`,
-    en: `${BINOTE_REPO}/blob/main/docs/guide/en.md`,
-    ja: `${BINOTE_REPO}/blob/main/docs/guide/ja.md`,
-    'zh-TW': `${BINOTE_REPO}/blob/main/docs/guide/zh-TW.md`,
-    'zh-Hans': `${BINOTE_REPO}/blob/main/docs/guide/zh-Hans.md`,
+    ko: '/binote/ko/guide/',
+    en: '/binote/en/guide/',
+    ja: '/binote/ja/guide/',
+    'zh-TW': '/binote/zh-TW/guide/',
+    'zh-Hans': '/binote/zh-Hans/guide/',
   } satisfies Record<Lang, string>,
 };
