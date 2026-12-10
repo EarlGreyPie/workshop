@@ -1244,6 +1244,13 @@ body.wide .content {
 .doc-table-wide td {
   min-width: 8em;
 }
+/* 짧은 칸은 한 줄로, 칸 끝의 (괄호)는 제 줄로 */
+.doc-table .doc-nowrap {
+  white-space: nowrap;
+}
+.doc-cell-note {
+  display: block;
+}
 @media (max-width: 599px) {
   .doc-table:not(.doc-table-wide) {
     background: none;

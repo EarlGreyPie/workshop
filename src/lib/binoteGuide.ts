@@ -275,7 +275,19 @@ function buildLanguage(lang: Lang): Chapter[] {
           const rows = token.rows
             .map(
               (row) =>
-                `<tr>${row.map((c, i) => `<td data-label="${escapeAttr(head[i] ?? '')}">${this.parser.parseInline(c.tokens)}</td>`).join('')}</tr>`,
+                `<tr>${row
+                  .map((c, i) => {
+                    let html = this.parser.parseInline(c.tokens);
+                    let cls = '';
+                    // 마지막 칸이 아닌 짧은 칸은 줄을 끊지 않고, 끝의 (괄호)는 다음 줄로 내린다 ("환희의 송가 / (피아노, 약 30초)")
+                    if (i < row.length - 1) {
+                      const tail = /^(.*\S)\s+(\([^()]*\))$/s.exec(html);
+                      if (tail) html = `${tail[1]}<span class="doc-cell-note${tail[2].length <= 18 ? ' doc-nowrap' : ''}">${tail[2]}</span>`;
+                      else if (plain(c.tokens).length <= 10) cls = ' class="doc-nowrap"';
+                    }
+                    return `<td data-label="${escapeAttr(head[i] ?? '')}"${cls}>${html}</td>`;
+                  })
+                  .join('')}</tr>`,
             )
             .join('\n');
           return `<div class="doc-table${wide ? ' doc-table-wide' : ''}"><table><thead><tr>${th}</tr></thead><tbody>\n${rows}\n</tbody></table></div>\n`;
