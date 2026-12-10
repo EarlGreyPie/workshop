@@ -19,3 +19,14 @@ Choosing a .mid file with Open score opens the **Import MIDI** window.
 Importing MIDI does not copy the original exactly. Notes beyond the chord count are dropped, and note lengths are adjusted to the grid. Listen after importing and fix what needs fixing.
 
 Markers in the MIDI file are imported as song markers (aligned to the grid). Saving as MIDI also writes the song markers.
+
+**Pedal** (1.1.0-beta.9): if the file has notes lengthened by the sustain pedal, the window gets a **Pedal** box. It has the same names and meaning as Pedal in the keyboard recording bar.
+
+- **Keep full length** (default): as before, notes stay lengthened until the pedal is released. Tails take up tracks, so newly played notes can be dropped.
+- **Trim tails first**: where the chord count overflows, tails that only ring on the pedal after the finger lifted are cut before any newly played note is dropped. The earliest tails are cut first and the lowest note's tail last, and a tail is never shorter than the played length. The player row shows how many tails were trimmed.
+- **Ignore**: notes end where the finger lifted.
+- A pedal value of 64 or more counts as down, below 48 as up, and anything in between keeps the previous state (the same thresholds as keyboard recording).
+
+**Apply channel volume and expression to velocity** (1.1.0-beta.9, on by default): the channel volume (CC7) and expression (CC11) at the moment a note is struck are multiplied into its velocity and stored as v. String and wind MIDI files with even velocities and dynamics in CC11 no longer come in flat. The game cannot change v in the middle of a note, so only the value at the strike is used. The switch shows only for files with such values; turn it off to use velocity alone, as before.
+
+**Key signature** (1.1.0-beta.9): the key signature in MIDI and MusicXML files is read as the song key (used by key-aware input in the piano roll, the event rows and the staff). Saving as MIDI or MusicXML writes the song key too. MIDI key signatures are written as major. Sound and the MML for the game do not change.

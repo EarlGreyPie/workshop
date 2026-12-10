@@ -4,7 +4,7 @@ num: 4
 title: "Entering notes"
 heading: "4. Entering notes"
 ---
-Changes made in the piano roll, the MML editor and the tab all apply to the same song.
+Changes made in the piano roll, the MML editor, the tab and the staff (Labs) all apply to the same song.
 
 ### Piano roll
 
@@ -90,6 +90,22 @@ Switch with the Piano roll/Tab button (Alt+T). The tab gathers the tracks of the
 - The Edit menu and shortcuts work on selected notes as in the piano roll: delete (Delete), cut, copy, paste, length ×2/½ (`+`/`-`; lengthening stops before the next unselected note), octave and volume up/down, tie (`L`), split (Alt+S, at the tab cursor) and glue (Alt+G). If an octave change makes a note unplayable on its string, the string is chosen again. With nothing selected, Delete, `L` and `+`/`-` act on the cursor note as before. Locked tracks are not changed and you are told
 - **Copying and pasting chords**: copying in the tab keeps the split across tracks; pasting in the tab starts at the tab cursor (otherwise the original position) and puts the first layer in the first track, the next layer in the next track, and so on. If a track already has overlapping notes, a free track is used, and tracks are added up to the score's track limit if needed. If even one layer does not fit within the limit, nothing is pasted and you are told. Pasting overlapping chord notes into the piano roll is refused with a message (one track holds one note at a time)
 
+### Staff
+
+With Labs on, the view buttons on the toolbar become **Piano roll · Tab · Staff** (a Labs feature). Choose Staff and the whole editing area shows the staff wrapped into lines like a printed score, and you can enter notes there too. Notes you enter go into the same song as the piano roll and tab. The details are in [chapter 12, Labs: Staff](#labs-staff).
+
+1. Click a note or an empty spot of the track you want to write in to place the edit cursor.
+2. Turn on **Note entry** (Alt+W) in the toolbar.
+3. Pick the new-note length with digits **1-8** (1 whole, 2 half, 3 quarter, 4 eighth, 5 16th, 6 32nd, 7 eighth triplet, 8 16th triplet). Dot is `.`.
+4. Press a note-name key **A-G** to enter a note of that length; the cursor moves on. The octave is the one closest to the note you just entered, and the note name follows that bar's key signature.
+5. Fix the note you just entered with ↑↓ (a semitone, for accidentals) or Shift+↑↓ (an octave). **0** is a rest, **+** lengthens the note you just entered, and **Backspace** undoes one step.
+6. When you are done, press Esc or click **Note entry** again to turn it off.
+
+- **Chords**: during note entry, **Shift+A-G** stacks a chord note on the note you just entered. Chord notes go into empty tracks of the same score (the same rule as chords in the piano roll and tab).
+- **Re-enter pitches** (Alt+E): keeps the rhythm and changes only the pitches, one after another, with A-G. Use it to fix a song imported from MIDI or one where you entered the rhythm first.
+- **Input pad**: on iPad and phones, turning on note entry shows length buttons, rest, ♯ · ♭, 8va · 8vb and a two-octave on-screen keyboard under the staff. With a mouse, turn it on with **Input pad** in the toolbar.
+- **MIDI keys**: with note entry on, notes go in at the cursor like step input in the piano roll. MIDI keyboard recording does not work in the staff; record in the piano roll.
+
 ### MIDI keys
 
 Turn on File menu → **Connect MIDI keyboard** and connect a MIDI keyboard to use **step input**, one note at a time. Notes go at the play cursor (or the end of the selected track if there is none) with the **New note** length, and the input position moves on by that length. The time you hold a key is not recorded as the length.
@@ -98,4 +114,5 @@ Turn on File menu → **Connect MIDI keyboard** and connect a MIDI keyboard to u
 - While MIDI keys are on, number keys pick the new note length directly: **1–6** are whole, half, quarter, 8th, 16th and 32nd notes, **7** and **8** are 8th and 16th triplets, **0** is a rest (moves the cursor on by the new note length) and **.** toggles a dot. Number keys then change the new note length instead of the grid (not in text fields).
 - The first time you turn on MIDI keys, BiNote asks once whether to use key velocity as v. You can change it later in Settings → Input → "Velocity → v".
 
+> [!NOTE]
 > We recommend Chrome or Edge on PC. MIDI keyboards do not work in Safari (Mac and iPad) or in other browsers on iPad.

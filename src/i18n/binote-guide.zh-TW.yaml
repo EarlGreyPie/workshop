@@ -91,8 +91,8 @@ chapters:
     summary: "選單 · 播放 · 音軌面板 · 狀態列 · 用鍵盤操作"
     for: ""
   entering-notes:
-    lead: "不論在鋼琴卷簾、MML 編輯器、指法譜或 MIDI 鍵盤輸入，都會進到同一首曲子。"
-    summary: "鋼琴卷簾 · MML 編輯器 · 指法譜 · MIDI 鍵盤"
+    lead: "不論在鋼琴卷簾、MML 編輯器、指法譜、五線譜或 MIDI 鍵盤輸入，都會進到同一首曲子。"
+    summary: "鋼琴卷簾 · MML 編輯器 · 指法譜 · 五線譜 · MIDI 鍵盤"
     for: ""
   editing-notes:
     lead: "移動選取的音、改變長度，或一次修改整首曲子。"
@@ -116,15 +116,15 @@ chapters:
     for: ""
   import-midi:
     lead: "為每個 MIDI 聲部選擇交給哪位演奏者，再匯入成樂譜。"
-    summary: "分配聲部 · 選擇樂器 · 匯入設定"
+    summary: "分配聲部 · 和弦數 · 節拍格線 · 踏板 · 調號"
     for: ""
   saving:
     lead: "要長期保留的曲子請存成 .mme 檔。自動保留只用於暫時復原。"
     summary: "檔案格式 · 儲存位置 · 自動保留 · 新版本"
     for: ""
   settings:
-    lead: "設定視窗每個分頁會改變什麼。"
-    summary: "音色包 · 播放 · 畫面 · 輸入 · 儲存 · 實驗室"
+    lead: "設定視窗每個分頁會改變什麼，實驗室功能則依分組說明。"
+    summary: "設定分頁 · 實驗室（五線譜、奏法・裝飾、速度、錄音・錄影等）"
     for: ""
   shortcuts:
     lead: "預設快速鍵一覽。可在設定中修改，或切換成 MabiIcco 相容按鍵。"

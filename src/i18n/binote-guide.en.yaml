@@ -91,8 +91,8 @@ chapters:
     summary: "Menus · Playback · Track panel · Status bar · Keyboard use"
     for: ""
   entering-notes:
-    lead: "Piano roll, MML editor, tab or MIDI keys: wherever you enter notes, they go into the same song."
-    summary: "Piano roll · MML editor · Tab · MIDI keys"
+    lead: "Piano roll, MML editor, tab, staff or MIDI keys: wherever you enter notes, they go into the same song."
+    summary: "Piano roll · MML editor · Tab · Staff · MIDI keys"
     for: ""
   editing-notes:
     lead: "Move selected notes, change lengths, and edit the whole song at once."
@@ -116,15 +116,15 @@ chapters:
     for: ""
   import-midi:
     lead: "Choose which player gets each MIDI part and bring it in as a score."
-    summary: "Splitting parts · Choosing instruments · Import settings"
+    summary: "Splitting parts · Chord count · Grid · Pedal · Key signature"
     for: ""
   saving:
     lead: "Save songs you want to keep as .mme files. Autosave is only for temporary recovery."
     summary: "File formats · Where files are saved · Autosave · New versions"
     for: ""
   settings:
-    lead: "What each tab of the Settings window changes."
-    summary: "Sound packs · Playback · Display · Input · Saving · Labs"
+    lead: "What each tab of the Settings window changes, and the Labs features by group."
+    summary: "Settings tabs · Labs (staff, techniques, tempo, recording and more)"
     for: ""
   shortcuts:
     lead: "The default shortcuts. You can change them in Settings or switch to MabiIcco-compatible keys."

@@ -43,6 +43,7 @@ The song you are editing is kept in this browser automatically (latest 10). Afte
 - If an error happens while drawing part of the screen (piano roll, tab, staff or a window), the whole app does not freeze. That spot shows a notice with **Rebuild view** and **Copy diagnostics** buttons (windows and the staff also have **Close**), and the song you are editing is autosaved right away. If an unexpected error happens, BiNote autosaves right away and tells you whether it worked and why. If it keeps happening, please report it with the diagnostics (section 16).
 - Work autosaved by earlier versions still shows up and can be restored.
 
+> [!WARNING]
 > Autosave is **for temporary recovery only**. It can disappear if you clear browser data or space runs low. Always **save songs you want to keep as .mme**. On iPad, we recommend keeping them in the Files app.
 
 ### New versions

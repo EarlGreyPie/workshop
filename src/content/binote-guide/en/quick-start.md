@@ -49,13 +49,14 @@ When opening with **Paste MML@**, use the full game format, such as `MML@t120o4l
 
 The game rules are in chapter 2.
 
-### Follow along with example songs (1.1 beta, Labs)
+### Follow along with example songs (Labs)
 
 In the **Tutorial** card on the start screen (or **?** → **Tutorial…** while a song is open), **Practice with example songs** groups the songs by view (**Piano roll** and **Tab**). Click a song to open the example in that view, and the step bar under the top bar guides you one step at a time. To open an example without the walkthrough, use **?** → **Example songs**. Examples always open as a new untitled song, so the original stays as it is.
 
 - The song opens in its "before practice" state, and the memo line above the bar numbers says what to do at each station. Each station tries one technique tool.
 - The step bar adds ✓ and moves on when one more thing made with that tool appears in the song. You can skip steps or try other settings.
 - The last step is to compare with **Finished** in Labs → Versions & templates ▸ → **Versions…** and listen. Finished is the song with every tool applied using the settings in the step text.
+- **Model score band** (Labs): when you open an example song, the finished version shows a few bars at a time in a band under the piano roll or tab and follows the cursor. If you closed it, reopen it with Labs → Versions & templates ▸ → **Model score band**. When the screen is small and the band starts folded, a walkthrough step about bars outlines the unfold button (▴) (1.1.0-beta.9). The staff view shows no band, since the score itself is already a staff.
 
 | Example | Input | Stations |
 |---|---|---|
