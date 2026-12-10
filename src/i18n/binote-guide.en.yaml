@@ -17,13 +17,13 @@ landing:
   # 브라우저 탭과 대문 맨 위 제목
   title: "BiNote Guide"
   # 제목 아래 회색 한 줄 결론
-  lead: "17 chapters, from opening the app to putting a score into the game. Pick what you want to do and we will line up what to read."
+  lead: "17 chapters, from first launch to playing your score in the game. Pick what you want to read."
   # 검색·링크 미리보기에 나오는 설명
   description: "How to use BiNote, an MML score editor for Mabinogi Mobile: entering and editing notes, exporting MML, file formats and shortcuts."
   # 카드 묶음 위 제목
-  picksTitle: "What would you like to do?"
+  picksTitle: "Getting started with BiNote"
   # 대문 아래 장 목록 위 제목
-  allTitle: "All chapters"
+  allTitle: "Table of contents"
 
 # ── 대문 카드: 하려는 일 ──
 # 순서대로 나옵니다. 카드를 누르면 "순서"의 첫 장으로 갑니다.
@@ -31,22 +31,22 @@ landing:
 # 절 이름(#tab, #too-long)은 src/data/binote-guide-anchors.json 에 "몇 장의 몇 번째 작은 제목"으로 적혀 있습니다.
 picks:
   - label: "I'm new here"
-    line: "From a new score to playing it in the game"
+    line: "Make a score into MML and play it in the game"
     path: [ quick-start, getting-started, screen-tour ]
   - label: "I want a score for the game"
     line: "Game rules, entering notes, exporting"
     path: [ game-rules, entering-notes, export-mml ]
-  - label: "I write in guitar tab"
+  - label: "I make scores in guitar tab"
     line: "Entering and editing in tab"
     path: [ entering-notes#tab, editing-notes ]
-  - label: "I transcribe from the original"
+  - label: "I transcribe while listening to the original"
     line: "Original audio or video, matching tempo, volume"
     path: [ reference, tempo-meter-markers, volume ]
-  - label: "I bring in MIDI or other editors' files"
+  - label: "I bring in MIDI or other files"
     line: "Importing and file formats"
     path: [ import-midi, saving, export-mml ]
   - label: "Too many characters"
-    line: "Fitting the character limit, merging chords, song checks"
+    line: "Fitting the character limit, song checks, merging chords, spreading chords, splitting scores"
     path: [ export-mml#too-long ]
   - label: "I use an iPad or phone"
     line: "Touch, installing, saving"
@@ -75,11 +75,11 @@ groups:
 # for: (있으면) 쪽 머리의 "읽는 사람" 칩. 비우면 안 나옵니다
 chapters:
   quick-start:
-    lead: "Seven steps from a new score to pasting it into the game."
+    lead: "A quick seven-step guide from a new score to playing your MML in the game."
     summary: "New score · Enter notes · Listen · Save · Export"
     for: ""
   getting-started:
-    lead: "Open it in your browser, get a sound, and load a song."
+    lead: "Open it right in your browser, get a sound pack, and load a song."
     summary: "Opening · Start screen · Dropping files · Sound packs"
     for: ""
   game-rules:
@@ -87,11 +87,11 @@ chapters:
     summary: "Tracks · Characters · Tempo range · Chords"
     for: ""
   screen-tour:
-    lead: "What the menus, playback, track panel and status bar do, and where they are."
+    lead: "How to use the menus, playback, track panel and status bar."
     summary: "Menus · Playback · Track panel · Status bar · Keyboard use"
     for: ""
   entering-notes:
-    lead: "Piano roll, MML editor, tab, staff or MIDI keys: wherever you enter notes, they go into the same song."
+    lead: "Piano roll, MML editor, tab, staff, MIDI keys: many ways to enter notes into the same song."
     summary: "Piano roll · MML editor · Tab · Staff · MIDI keys"
     for: ""
   editing-notes:
@@ -107,11 +107,11 @@ chapters:
     summary: "Input v · Volume lane"
     for: ""
   reference:
-    lead: "Play the original audio or video along with the score and write down what you hear."
+    lead: "Play the original audio or video along with the score and transcribe as you listen."
     summary: "Original · Background video · Useful together"
     for: ""
   export-mml:
-    lead: "Check the result in the export window, fix what overflows, then paste it into the game."
+    lead: "Check the result in the export window, fix the character count where it overflows, then paste it into the game."
     summary: "Export window · Tempo range · Characters · Merge chords · Song checks"
     for: ""
   import-midi:
@@ -156,7 +156,7 @@ template:
   # 옆 차례 칸 이름(화면 낭독기용)
   nav: "Guide contents"
   # 오른쪽 칸 제목
-  onThisChapter: "In this chapter"
+  onThisChapter: "On this page"
   # 대문 오른쪽 칸 제목
   onThisPage: "On this page"
   # 쪽 끝 단추

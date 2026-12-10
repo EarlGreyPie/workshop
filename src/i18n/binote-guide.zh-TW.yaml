@@ -17,11 +17,11 @@ landing:
   # 브라우저 탭과 대문 맨 위 제목
   title: "BiNote 使用指南"
   # 제목 아래 회색 한 줄 결론
-  lead: "從開啟方式到放進遊戲，共 17 章。選擇想做的事，就會幫您串起閱讀順序。"
+  lead: "從第一次開啟到在遊戲中演奏，共 17 章。請選擇想讀的項目。"
   # 검색·링크 미리보기에 나오는 설명
   description: "《瑪奇 Mobile》MML 樂譜編輯器 BiNote 的使用說明：輸入與修改音符、匯出 MML、檔案格式、快速鍵。"
   # 카드 묶음 위 제목
-  picksTitle: "您想做什麼？"
+  picksTitle: "開始使用 BiNote"
   # 대문 아래 장 목록 위 제목
   allTitle: "完整目錄"
 
@@ -31,22 +31,22 @@ landing:
 # 절 이름(#tab, #too-long)은 src/data/binote-guide-anchors.json 에 "몇 장의 몇 번째 작은 제목"으로 적혀 있습니다.
 picks:
   - label: "第一次使用"
-    line: "從做出一份樂譜到放進遊戲"
+    line: "把樂譜做成 MML，在遊戲中演奏"
     path: [ quick-start, getting-started, screen-tour ]
   - label: "想做放進遊戲的樂譜"
     line: "遊戲規則、輸入音符、匯出"
     path: [ game-rules, entering-notes, export-mml ]
-  - label: "用吉他指法譜寫"
+  - label: "用吉他指法譜製作"
     line: "用指法譜輸入與修改"
     path: [ entering-notes#tab, editing-notes ]
-  - label: "邊聽原曲邊採譜"
+  - label: "一邊聽原曲一邊採譜"
     line: "原曲・影片、對齊速度、音量"
     path: [ reference, tempo-meter-markers, volume ]
-  - label: "匯入 MIDI 或其他編輯器的檔案"
+  - label: "匯入 MIDI 或其他檔案"
     line: "匯入與檔案格式"
     path: [ import-midi, saving, export-mml ]
   - label: "字數超出了"
-    line: "調整字數、和弦合併、樂曲檢查"
+    line: "調整字數、樂曲檢查、和弦合併、和弦分散、樂譜分割"
     path: [ export-mml#too-long ]
   - label: "在 iPad・手機上使用"
     line: "觸控、安裝、儲存"
@@ -75,11 +75,11 @@ groups:
 # for: (있으면) 쪽 머리의 "읽는 사람" 칩. 비우면 안 나옵니다
 chapters:
   quick-start:
-    lead: "從新樂譜到貼進遊戲，跟著七個步驟做。"
+    lead: "從新樂譜到在遊戲中演奏做好的 MML，七步驟速成指南。"
     summary: "新樂譜 · 輸入音符 · 播放 · 儲存 · 匯出"
     for: ""
   getting-started:
-    lead: "在瀏覽器直接開啟、準備聲音、載入樂曲的方法。"
+    lead: "在瀏覽器直接開啟、取得音色包、載入樂曲的方法。"
     summary: "開啟方式 · 第一個畫面 · 拖放檔案 · 音色包"
     for: ""
   game-rules:
@@ -87,11 +87,11 @@ chapters:
     summary: "音軌數 · 字數 · 速度範圍 · 和弦"
     for: ""
   screen-tour:
-    lead: "看看選單、播放、音軌面板、狀態列在哪裡、做什麼。"
+    lead: "了解選單、播放、音軌面板、狀態列的用法。"
     summary: "選單 · 播放 · 音軌面板 · 狀態列 · 用鍵盤操作"
     for: ""
   entering-notes:
-    lead: "不論在鋼琴卷簾、MML 編輯器、指法譜、五線譜或 MIDI 鍵盤輸入，都會進到同一首曲子。"
+    lead: "鋼琴卷簾、MML 編輯器、指法譜、五線譜、MIDI 鍵盤。用多種輸入方式做同一首曲子。"
     summary: "鋼琴卷簾 · MML 編輯器 · 指法譜 · 五線譜 · MIDI 鍵盤"
     for: ""
   editing-notes:
@@ -107,11 +107,11 @@ chapters:
     summary: "輸入 v · 音量欄"
     for: ""
   reference:
-    lead: "讓原曲或影片和樂譜一起播放，邊聽邊記下來。"
+    lead: "讓原曲或影片和樂譜一起播放，邊聽邊採譜。"
     summary: "原曲 · 背景影片 · 搭配使用更方便"
     for: ""
   export-mml:
-    lead: "在匯出視窗確認結果，修正超出的部分後貼進遊戲。"
+    lead: "在匯出視窗確認結果，修正超出的字數後貼進遊戲。"
     summary: "匯出視窗 · 速度範圍 · 字數 · 和弦合併 · 樂曲檢查"
     for: ""
   import-midi:
@@ -156,7 +156,7 @@ template:
   # 옆 차례 칸 이름(화면 낭독기용)
   nav: "指南目錄"
   # 오른쪽 칸 제목
-  onThisChapter: "本章內容"
+  onThisChapter: "本頁內容"
   # 대문 오른쪽 칸 제목
   onThisPage: "本頁內容"
   # 쪽 끝 단추

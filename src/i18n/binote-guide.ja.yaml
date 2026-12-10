@@ -17,11 +17,11 @@ landing:
   # 브라우저 탭과 대문 맨 위 제목
   title: "バイノート ガイドブック"
   # 제목 아래 회색 한 줄 결론
-  lead: "開き方からゲームに入れるまでの17章です。やりたいことを選ぶと、読む順番をつなげてご案内します。"
+  lead: "はじめての起動からゲームで演奏するまで、全17章です。読みたい項目を選んでください。"
   # 검색·링크 미리보기에 나오는 설명
   description: "マビノギモバイル用MML楽譜エディタ、バイノートの使い方。音の入力・編集、MMLの書き出し、ファイル形式、ショートカット。"
   # 카드 묶음 위 제목
-  picksTitle: "何をしに来ましたか？"
+  picksTitle: "バイノートをはじめる"
   # 대문 아래 장 목록 위 제목
   allTitle: "全体の目次"
 
@@ -31,22 +31,22 @@ landing:
 # 절 이름(#tab, #too-long)은 src/data/binote-guide-anchors.json 에 "몇 장의 몇 번째 작은 제목"으로 적혀 있습니다.
 picks:
   - label: "はじめて使います"
-    line: "楽譜をひとつ作ってゲームに入れるまで"
+    line: "楽譜をMMLにしてゲームで演奏する"
     path: [ quick-start, getting-started, screen-tour ]
   - label: "ゲームに入れる楽譜を作りたい"
     line: "ゲームのルール、音の入力、書き出し"
     path: [ game-rules, entering-notes, export-mml ]
-  - label: "ギターのタブ譜で書きます"
+  - label: "ギターのタブ譜で作ります"
     line: "タブ譜で入力して編集する"
     path: [ entering-notes#tab, editing-notes ]
   - label: "原曲を聴きながら採譜します"
     line: "原曲・動画、テンポ合わせ、音量"
     path: [ reference, tempo-meter-markers, volume ]
-  - label: "MIDIや他のエディタのファイルを読み込みたい"
+  - label: "MIDIやほかのファイルを読み込みたい"
     line: "読み込みとファイル形式"
     path: [ import-midi, saving, export-mml ]
   - label: "文字数があふれます"
-    line: "文字数合わせ、和音の統合、曲のチェック"
+    line: "文字数合わせ、曲のチェック、和音の統合、和音の分散、楽譜の分割"
     path: [ export-mml#too-long ]
   - label: "iPad・スマートフォンで使います"
     line: "タッチ、インストール、保存"
@@ -75,11 +75,11 @@ groups:
 # for: (있으면) 쪽 머리의 "읽는 사람" 칩. 비우면 안 나옵니다
 chapters:
   quick-start:
-    lead: "新しい楽譜からゲームに貼り付けるまで、7つの手順でやってみます。"
+    lead: "新しい楽譜から、作ったMMLをゲームで演奏するまでの速習7ステップガイドです。"
     summary: "新しい楽譜 · 音の入力 · 再生 · 保存 · 書き出し"
     for: ""
   getting-started:
-    lead: "ブラウザですぐ開き、音を用意して、曲を読み込む方法です。"
+    lead: "ブラウザですぐ開き、サウンドパックを入手して、曲を読み込む方法です。"
     summary: "開き方 · 最初の画面 · ファイルのドラッグ＆ドロップ · サウンドパック"
     for: ""
   game-rules:
@@ -87,11 +87,11 @@ chapters:
     summary: "トラック数 · 文字数 · テンポの範囲 · 和音"
     for: ""
   screen-tour:
-    lead: "メニュー、再生、トラックパネル、ステータスバーがどこで何をするかを見ます。"
+    lead: "メニュー、再生、トラックパネル、ステータスバーの使い方がわかります。"
     summary: "メニュー · 再生 · トラックパネル · ステータスバー · キーボードで使う"
     for: ""
   entering-notes:
-    lead: "ピアノロール、MMLエディタ、タブ譜、五線譜、MIDI鍵盤のどこで入れても同じ曲に入ります。"
+    lead: "ピアノロール、MMLエディタ、タブ譜、五線譜、MIDI鍵盤。いろいろな入力で同じ曲を作ります。"
     summary: "ピアノロール · MMLエディタ · タブ譜 · 五線譜 · MIDI鍵盤"
     for: ""
   editing-notes:
@@ -107,11 +107,11 @@ chapters:
     summary: "入力 v · 音量レーン"
     for: ""
   reference:
-    lead: "原曲や動画を楽譜と一緒に流し、聴きながら書き取ります。"
+    lead: "原曲や動画を楽譜と一緒に流し、聴きながら採譜します。"
     summary: "原曲 · 背景動画 · 一緒に使うと便利な機能"
     for: ""
   export-mml:
-    lead: "書き出しウィンドウで結果を確かめ、あふれる部分を直してからゲームに貼り付けます。"
+    lead: "書き出しウィンドウで結果を確かめ、あふれる文字数を直してからゲームに貼り付けます。"
     summary: "書き出しウィンドウ · テンポの範囲 · 文字数 · 和音の統合 · 曲のチェック"
     for: ""
   import-midi:
@@ -156,7 +156,7 @@ template:
   # 옆 차례 칸 이름(화면 낭독기용)
   nav: "ガイドブックの目次"
   # 오른쪽 칸 제목
-  onThisChapter: "この章の内容"
+  onThisChapter: "このページの内容"
   # 대문 오른쪽 칸 제목
   onThisPage: "このページの内容"
   # 쪽 끝 단추
