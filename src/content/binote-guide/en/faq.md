@@ -23,7 +23,12 @@ The preview plays with the sounds of the sound packs you added and BiNote's own 
 In the Song menu → Fit the character limit window, try Distribute chords → Split into score books, in that order (section 9). Tidy MML text does not reduce the in-game character count.
 
 **My work disappeared.**
-Look in File → Restore recent work. Work open in another tab shows as "Open in another tab" and opens as a copy. If **Not autosaved** shows in the status bar, autosave is not working, so save as .mme right away. On iPad and iPhone, autosaves of home screen apps and Safari tabs are not visible to each other. If the site address differs (for example a test address and the official address), storage differs too, and autosaves do not carry over. Save songs you want to keep as .mme.
+Look in File → Restore recent work. Work open in another tab shows as "Open in another tab" and opens as a copy.
+
+- If **Not autosaved** shows in the status bar, autosave is not working, so save as .mme right away.
+- On iPad and iPhone, autosaves of home screen apps and Safari tabs are not visible to each other.
+- If the site address differs (for example a test address and the official address), storage differs too, and autosaves do not carry over.
+- Save songs you want to keep as .mme.
 
 **Part of the screen changed to "Something went wrong while drawing this part of the screen".**
 Your song is unchanged and is autosaved right away. Press **Rebuild view**. If it keeps happening, please report it with the text copied by **Copy diagnostics** (section 16).
@@ -38,4 +43,8 @@ Those characters are not in 3MLE's default encoding (CP949). Save as UTF-8 or ch
 If some notes do not fit the MabiIcco grid (96 per quarter note), BiNote tells you when saving. Adjust those notes' lengths to fit the grid.
 
 **Tuplets drift in a song saved for MabiIcco.**
-MabiIcco counts a quarter note as 96 ticks, so tuplets that don't fit them, such as 5-, 7- or 9-tuplets, come a little earlier with every note. Saving again in MabiIcco also rewrites the lengths to the drifted values (`l36` → `l38`, and so on), and that text drifts in the game too. Triplets (`l12`, `l24`) are fine. 3MLE also counts a quarter note as 960 ticks, so such tuplets drift very slightly there too, and BiNote tells you when saving as 3MLE. Copy the text for the game from BiNote, and open files saved in MabiIcco in BiNote and fix them with **Find off-beat lengths**.
+MabiIcco counts a quarter note as 96 ticks, so tuplets that don't fit them, such as 5-, 7- or 9-tuplets, come a little earlier with every note.
+
+- Saving again in MabiIcco also rewrites the lengths to the drifted values (`l36` → `l38`, and so on), and that text drifts in the game too.
+- Triplets (`l12`, `l24`) are fine. 3MLE also counts a quarter note as 960 ticks, so such tuplets drift very slightly there too, and BiNote tells you when saving as 3MLE.
+- Copy the text for the game from BiNote, and open files saved in MabiIcco in BiNote and fix them with **Find off-beat lengths**.
