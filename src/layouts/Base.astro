@@ -29,6 +29,17 @@ export interface TocItem {
   id: string;
   label: string;
 }
+/** 가이드 쪽 왼쪽 차례: 묶음마다 장 목록 (공통 UI 규격 부록 "가이드 · 읽는 쪽" 3절) */
+export interface GuideNav {
+  label: string;
+  links: { href: string; label: string; current?: boolean }[];
+  groups: { name: string; items: { href: string; number: string; label: string; current?: boolean }[] }[];
+}
+/** 넓은 화면(1280 이상) 오른쪽 "이 장에서": 이 쪽의 절 목록 */
+export interface PageAside {
+  label: string;
+  items: TocItem[];
+}
 
 interface Props {
   /** 이 쪽 글의 언어 */
@@ -48,11 +59,32 @@ interface Props {
   hero?: boolean;
   /** 밝은 테마의 바탕 판. show = 회색(대문 · 프로그램 소개), read = 아이보리(가이드 본문 · 목록) */
   surface?: 'show' | 'read';
+  /** 가이드처럼 여러 쪽으로 된 문서: 왼쪽 차례를 이 쪽 제목 대신 장 차례로 둔다 */
+  guideNav?: GuideNav;
+  /** 넓은 화면 오른쪽 절 목록 */
+  aside?: PageAside;
+  /** 위 줄 사이트 이름 옆에 붙는 문서 이름(예: 바이노트 가이드북) */
+  docName?: { label: string; href: string };
 }
 
-const { lang, title, description, accent = 'none', toc, langUrls, koreanOnly = false, wide = false, hero = false, surface = 'show' } = Astro.props;
+const {
+  lang,
+  title,
+  description,
+  accent = 'none',
+  toc,
+  langUrls,
+  koreanOnly = false,
+  wide = false,
+  hero = false,
+  surface = 'show',
+  guideNav,
+  aside,
+  docName,
+} = Astro.props;
 const t = COMMON[lang];
-const hasToc = toc !== undefined && toc.length > 0;
+const hasToc = (toc !== undefined && toc.length > 0) || guideNav !== undefined;
+const hasAside = aside !== undefined && aside.items.length > 0;
 const site = Astro.site ?? new URL('https://earlgreypie.pages.dev/');
 const canonical = new URL(Astro.url.pathname, site).href;
 const pageTitle = title === t.siteName ? title : `${title} · ${t.siteName}`;
@@ -155,7 +187,7 @@ const homeLabels = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].home]));
     <style set:html={fontFaces}></style>
     {langFontsUrl && <link rel="stylesheet" href={langFontsUrl} />}
   </head>
-  <body class:list={['page', { 'has-toc': hasToc, wide, 'has-hero': hero }]}>
+  <body class:list={['page', { 'has-toc': hasToc, 'has-aside': hasAside, 'is-guide': guideNav !== undefined, wide, 'has-hero': hero }]}>
     <a class="skip-link" href="#main">{t.skipToContent}</a>
     <header class="topbar">
       {
@@ -174,6 +206,14 @@ const homeLabels = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].home]));
         )
       }
       <a class="site-name" href={`/${lang}/`} data-home-link>{t.siteName}</a>
+      {
+        docName && (
+          <>
+            <span class="doc-name-sep" aria-hidden="true">/</span>
+            <a class="doc-name" href={docName.href}>{docName.label}</a>
+          </>
+        )
+      }
       <div class="topbar-tools">
         <label class="lang-picker">
           <span class="visually-hidden">{t.language}</span>
@@ -210,7 +250,40 @@ const homeLabels = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].home]));
       {
         hasToc && (
           <>
-            <nav class="toc" id="toc" aria-label={t.onThisPage}>
+            <nav class="toc" id="toc" aria-label={guideNav ? guideNav.label : t.onThisPage}>
+              {guideNav ? (
+                <>
+                  <ul class="toc-links">
+                    {guideNav.links.map((l) => (
+                      <li>
+                        <a href={l.href} class:list={{ current: l.current }} aria-current={l.current ? 'page' : undefined}>
+                          {l.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  {guideNav.groups.map((g) => (
+                    <>
+                      <p class="toc-label">{g.name}</p>
+                      <ul class="toc-chapters">
+                        {g.items.map((item) => (
+                          <li>
+                            <a
+                              href={item.href}
+                              class:list={{ current: item.current }}
+                              aria-current={item.current ? 'page' : undefined}
+                            >
+                              <span class="toc-number">{item.number}</span>
+                              <span>{item.label}</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  ))}
+                </>
+              ) : (
+              <>
               <p class="toc-label">{t.programs}</p>
               <ul class="toc-programs">
                 {programLinks.map((p) => (
@@ -228,12 +301,14 @@ const homeLabels = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].home]));
               </ul>
               <p class="toc-label">{t.onThisPage}</p>
               <ul class="toc-sections">
-                {toc.map((item) => (
+                {(toc ?? []).map((item) => (
                   <li>
                     <a href={`#${item.id}`}>{item.label}</a>
                   </li>
                 ))}
               </ul>
+              </>
+              )}
             </nav>
             <div class="toc-scrim" data-toc-scrim hidden />
           </>
@@ -250,6 +325,22 @@ const homeLabels = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].home]));
         }
         <slot />
       </main>
+      {
+        hasAside && (
+          <aside class="page-aside" aria-label={aside.label}>
+            <p class="page-aside-label">{aside.label}</p>
+            <ul>
+              {aside.items.map((item) => (
+                <li>
+                  <a href={`#${encodeURIComponent(item.id)}`} data-aside-link={item.id}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )
+      }
     </div>
 
     <footer class="footer">
@@ -365,6 +456,35 @@ const homeLabels = Object.fromEntries(LANGS.map((l) => [l, COMMON[l].home]));
         media.addEventListener('change', function () {
           if (root.dataset.themeChoice === 'system') apply('system');
         });
+
+        // 넓은 화면 오른쪽 "이 장에서": 지금 읽는 절을 표시한다
+        var asideLinks = document.querySelectorAll('[data-aside-link]');
+        if (asideLinks.length && 'IntersectionObserver' in window) {
+          var byId = {};
+          asideLinks.forEach(function (a) { byId[a.getAttribute('data-aside-link')] = a; });
+          var heads = Array.prototype.filter.call(document.querySelectorAll('.content h2[id]'), function (h) {
+            return byId[h.id];
+          });
+          var mark = function () {
+            var line = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 80) + 8;
+            var current = heads[0];
+            heads.forEach(function (h) {
+              if (h.getBoundingClientRect().top <= line) current = h;
+            });
+            // 맨 아래까지 내렸으면 마지막 절(위 줄까지 못 올라오는 짧은 절)
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = heads[heads.length - 1];
+            asideLinks.forEach(function (a) {
+              var on = current && a === byId[current.id];
+              a.classList.toggle('current', !!on);
+              if (on) a.setAttribute('aria-current', 'location');
+              else a.removeAttribute('aria-current');
+            });
+          };
+          var io = new IntersectionObserver(mark, { rootMargin: '0px 0px -60% 0px' });
+          heads.forEach(function (h) { io.observe(h); });
+          window.addEventListener('scroll', mark, { passive: true });
+          mark();
+        }
 
         // 좁은 화면의 차례 서랍
         var tocToggle = document.querySelector('.toc-toggle');

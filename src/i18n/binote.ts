@@ -72,7 +72,7 @@ export const BINOTE_TEXT: Record<Lang, BinoteText> = {
     ],
     guide: [
       '가이드북에 화면, 음 넣기, MML로 내보내기, 저장 형식, 단축키를 정리해 두었습니다.',
-      '지금은 GitHub 저장소의 가이드북으로 연결됩니다. 공방에서 장마다 나눠 읽는 가이드는 준비 중입니다.',
+      '장마다 나눠 읽을 수 있고, 하려는 일을 고르면 읽을 순서를 이어 드립니다.',
     ],
     guideButton: '가이드북 읽기',
     beta: [
@@ -134,7 +134,7 @@ export const BINOTE_TEXT: Record<Lang, BinoteText> = {
     ],
     guide: [
       'The guidebook covers the screen, entering notes, exporting MML, file formats and shortcuts.',
-      'For now this links to the guidebook in the GitHub repository. A guide you can read chapter by chapter in the Workshop is coming.',
+      'Read it chapter by chapter, or pick what you want to do and follow the chapters lined up for you.',
     ],
     guideButton: 'Read the guidebook',
     beta: [
@@ -196,7 +196,7 @@ export const BINOTE_TEXT: Record<Lang, BinoteText> = {
     ],
     guide: [
       'ガイドブックに、画面、音の入力、MMLの書き出し、保存形式、ショートカットをまとめています。',
-      '今はGitHubリポジトリのガイドブックにつながります。工房で章ごとに読めるガイドは準備中です。',
+      '章ごとに読めます。やりたいことを選ぶと、読む順番をご案内します。',
     ],
     guideButton: 'ガイドブックを読む',
     beta: [
@@ -258,7 +258,7 @@ export const BINOTE_TEXT: Record<Lang, BinoteText> = {
     ],
     guide: [
       '使用指南介紹畫面、輸入音符、匯出 MML、檔案格式與快速鍵。',
-      '目前連到 GitHub 儲存庫中的指南。可在工坊中逐章閱讀的指南正在準備中。',
+      '可以逐章閱讀，也可以選擇想做的事，依排好的順序閱讀。',
     ],
     guideButton: '閱讀使用指南',
     beta: [
@@ -320,7 +320,7 @@ export const BINOTE_TEXT: Record<Lang, BinoteText> = {
     ],
     guide: [
       '使用指南介绍界面、输入音符、导出 MML、文件格式和快捷键。',
-      '目前链接到 GitHub 仓库中的指南。可在工坊中逐章阅读的指南正在准备中。',
+      '可以逐章阅读，也可以选择想做的事，按排好的顺序阅读。',
     ],
     guideButton: '阅读使用指南',
     beta: [

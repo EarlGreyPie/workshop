@@ -1,0 +1,102 @@
+---
+/*
+ * 바이노트 가이드 장 한 쪽.
+ * 머리말(묶음) → 제목 → lead → 칩(읽는 시간 · 기준 판) → 본문(가이드북 그대로) → 이전/다음 → 아랫줄.
+ * 본문은 src/content/binote-guide/(가이드북을 자른 것), 그 밖의 말은 binote-guide.{언어}.yaml.
+ */
+import Base from '../../../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { LANGS, type Lang } from '../../../../i18n/langs';
+import {
+  CHAPTERS,
+  chapterUrl,
+  fill,
+  groupOf,
+  guideHome,
+  guideNav,
+  guideText,
+  loadChapters,
+} from '../../../../lib/binoteGuide';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => CHAPTERS.map((chapter) => ({ params: { lang, chapter } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const slug = Astro.params.chapter as string;
+const text = guideText(lang);
+const chapters = await loadChapters(lang);
+const index = CHAPTERS.indexOf(slug);
+const chapter = chapters[index];
+const data = chapter.entry.data;
+const { Content } = await render(chapter.entry);
+const prev = index > 0 ? chapters[index - 1] : null;
+const next = index < chapters.length - 1 ? chapters[index + 1] : null;
+const langUrls = Object.fromEntries(LANGS.map((l) => [l, chapterUrl(l, slug)])) as Record<Lang, string>;
+const [repoPath, ref] = data.source.split('@');
+const sourceUrl =
+  ref && ref !== 'local'
+    ? `https://github.com/${repoPath.split('/').slice(0, 2).join('/')}/blob/${encodeURIComponent(ref)}/${repoPath
+        .split('/')
+        .slice(2)
+        .map(encodeURIComponent)
+        .join('/')}`
+    : null;
+---
+<Base
+  lang={lang}
+  title={`${data.number}. ${data.title}`}
+  description={text.장[slug].lead}
+  accent="binote"
+  surface="read"
+  langUrls={langUrls}
+  guideNav={guideNav(lang, chapters, slug, `/binote/${lang}/`)}
+  aside={{ label: text.틀.이장에서, items: chapter.sections }}
+  docName={{ label: text.틀.문서이름, href: guideHome(lang) }}
+>
+  <header class="doc-head">
+    <p class="doc-kicker"><span class="dot dot-binote" aria-hidden="true"></span>{text.틀.문서이름} · {groupOf(lang, slug)}</p>
+    <h1><span class="doc-number">{data.number}</span>{data.title}</h1>
+    <p class="doc-lead">{text.장[slug].lead}</p>
+    <p class="doc-chips">
+      <span class="chip">{fill(text.틀.읽는시간, { 분: data.minutes })}</span>
+      <span class="chip">{fill(text.틀.기준판, { 판: data.version })}</span>
+    </p>
+  </header>
+
+  <div class="doc-body">
+    <Content />
+  </div>
+
+  <nav class="pager" aria-label={text.틀.차례}>
+    {
+      prev ? (
+        <a class="pager-prev" href={chapterUrl(lang, prev.slug)} rel="prev">
+          <span class="pager-dir">← {text.틀.이전}</span>
+          <span class="pager-title">{prev.entry.data.number}. {prev.entry.data.title}</span>
+        </a>
+      ) : (
+        <a class="pager-prev" href={guideHome(lang)}>
+          <span class="pager-dir">← {text.틀.이전}</span>
+          <span class="pager-title">{text.틀.대문으로}</span>
+        </a>
+      )
+    }
+    {
+      next && (
+        <a class="pager-next" href={chapterUrl(lang, next.slug)} rel="next">
+          <span class="pager-dir">{text.틀.다음} →</span>
+          <span class="pager-title">{next.entry.data.number}. {next.entry.data.title}</span>
+        </a>
+      )
+    }
+  </nav>
+
+  <footer class="doc-foot">
+    <p>{text.틀.아랫줄}</p>
+    <p>
+      {fill(text.틀.기준판, { 판: data.version })} · {fill(text.틀.가져온날, { 날: data.synced })}
+      {sourceUrl && <> · <a href={sourceUrl}>{text.틀.원본} (GitHub)</a></>}
+    </p>
+  </footer>
+</Base>

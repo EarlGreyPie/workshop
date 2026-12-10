@@ -1,0 +1,119 @@
+# Traditional Chinese wording for the BiNote guide pages. The Korean file (binote-guide.ko.yaml) is the original.
+# Keep the keys (the names before the colons) identical to the Korean file; only translate the quoted text.
+# Keep {...} placeholders. Claude keeps this file in step with the Korean one.
+
+
+대문:
+  제목: "BiNote 使用指南"
+  설명: "《瑪奇 Mobile》MML 樂譜編輯器 BiNote 使用說明：從開啟到放進遊戲。"
+  lead: "從開啟到放進遊戲，共 17 章。選擇想做的事，就會為你排好閱讀順序。"
+  고르기_제목: "你想做什麼？"
+  전체차례_제목: "全部目錄"
+하려는일:
+  - 말: "第一次使用"
+    한줄: "做出一份樂譜並放進遊戲"
+    순서: [quick-start, getting-started, screen-tour]
+  - 말: "製作要放進遊戲的樂譜"
+    한줄: "遊戲規則、輸入音符、匯出"
+    순서: [game-rules, entering-notes, export-mml]
+  - 말: "用吉他指法譜寫"
+    한줄: "在指法譜輸入與修改"
+    순서: ["entering-notes#3", editing-notes]
+  - 말: "邊聽原曲邊採譜"
+    한줄: "原曲・影片、對齊速度、音量"
+    순서: [reference, tempo-meter-markers, volume]
+  - 말: "匯入 MIDI 或其他編輯器的檔案"
+    한줄: "匯入與檔案格式"
+    순서: [import-midi, saving, export-mml]
+  - 말: "字數超出上限"
+    한줄: "調整字數、和弦合併、樂曲檢查"
+    순서: ["export-mml#3"]
+  - 말: "在 iPad・手機上使用"
+    한줄: "觸控、安裝、儲存"
+    순서: [ipad-phone, getting-started, saving]
+  - 말: "有東西不能用"
+    한줄: "常見問題、回報"
+    순서: [faq, report]
+묶음:
+  - 이름: "開始"
+    장: [quick-start, getting-started, game-rules, screen-tour]
+  - 이름: "寫樂譜"
+    장: [entering-notes, editing-notes, tempo-meter-markers, volume]
+  - 이름: "匯入與匯出"
+    장: [reference, export-mml, import-midi, saving]
+  - 이름: "設定與裝置"
+    장: [settings, shortcuts, ipad-phone]
+  - 이름: "說明"
+    장: [faq, report]
+장:
+  quick-start:
+    lead: "只照這一章做，就能做出一份可以放進遊戲的樂譜。"
+    요약: "新樂譜 · 輸入音符 · 試聽 · 儲存 · 匯出"
+  getting-started:
+    lead: "不用安裝，在瀏覽器開啟、開啟樂曲並準備聲音。"
+    요약: "開啟方式 · 第一個畫面 · 開啟檔案 · 貼上 MML@ · 音色包"
+  game-rules:
+    lead: "BiNote 依《瑪奇 Mobile》的上限檢查與輸出。先了解這些上限。"
+    요약: "樂譜與音軌 · 字數 · 速度 · 和弦上限"
+  screen-tour:
+    lead: "看看選單、播放、音軌面板、狀態列在哪裡、做什麼。"
+    요약: "選單 · 播放 · 音軌面板 · 狀態列 · 鍵盤操作"
+  entering-notes:
+    lead: "在鋼琴卷簾、MML 編輯器、指法譜、MIDI 鍵盤任一處輸入，都會進到同一首樂曲。"
+    요약: "鋼琴卷簾 · MML 編輯器 · 指法譜 · MIDI 鍵盤"
+  editing-notes:
+    lead: "移動、拉長、變更選取的音，並一次修改整首樂曲。"
+    요약: "變更選取的音 · 樂曲層級的編輯 · 復原"
+  tempo-meter-markers:
+    lead: "在卷簾上方的事件列加入並修改速度、拍號與標記。"
+    요약: "事件列 · 拍號 · 點拍測速 · 整理速度"
+  volume:
+    lead: "調整新輸入的音與已輸入的音的力度。"
+    요약: "輸入 v · 音量欄"
+  reference:
+    lead: "讓原曲音訊或影片與樂譜一起播放，邊聽邊採譜。"
+    요약: "原曲 · 背景影片 · 搭配使用更方便"
+  export-mml:
+    lead: "確認並複製要貼進遊戲的 MML。超出的字數也在這裡減少。"
+    요약: "匯出視窗 · 速度範圍 · 字數 · 和弦合併 · 樂曲檢查"
+  import-midi:
+    lead: "開啟 MIDI 檔案後，為每個聲部選擇交給哪位演奏者再匯入。"
+    요약: "MIDI 匯入視窗"
+  saving:
+    lead: "樂曲以 .mme 檔案儲存，也能存成 3MLE・Mabiicco 格式。"
+    요약: "檔案格式 · 儲存位置 · 自動保留 · 新版本"
+  settings:
+    lead: "在上方列的 ⚙ 設定聲音、畫面、輸入、儲存與實驗室。"
+    요약: "音色包 · 播放 · 畫面 · 輸入 · 儲存 · 實驗室 · 語言 · 快速鍵"
+  shortcuts:
+    lead: "BiNote 預設按鍵一覽。可切換為 Mabiicco 相容按鍵，或逐一更改。"
+    요약: "預設按鍵 · Mabiicco 相容"
+  ipad-phone:
+    lead: "整理了用觸控操作時值得知道的事。"
+    요약: "觸控 · 觸控筆 · 安裝 · 儲存"
+  faq:
+    lead: "常見問題與解答。"
+    요약: "常見問題"
+  report:
+    lead: "回報問題或翻譯錯誤的地方與方法。"
+    요약: "回報位置 · 診斷資訊"
+틀:
+  문서이름: "BiNote 使用指南"
+  가이드처음: "指南首頁"
+  소개로: "BiNote 介紹"
+  차례: "目錄"
+  이장에서: "本章內容"
+  장번호: "第 {번호} 章"
+  이전: "上一章"
+  다음: "下一章"
+  대문으로: "指南首頁"
+  읽는시간: "閱讀約 {분} 分鐘"
+  기준판: "以 {판} 為準"
+  가져온날: "{날} 匯入"
+  상자:
+    쉽게말하면: "簡單來說"
+    알아두기: "小知識"
+    주의: "注意"
+    안되는것: "無法做到"
+  아랫줄: "這是與 Nexon、《瑪奇 Mobile》無關的非官方個人粉絲自製工具。遊戲名稱、樂器名稱與聲音的權利屬於 Nexon。"
+  원본: "原始檔"

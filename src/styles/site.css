@@ -945,3 +945,531 @@ body.wide .content {
     width: auto;
   }
 }
+
+/* ======================================================================
+ * 가이드 · 읽는 쪽 (공용)
+ * 공통 UI 규격 부록 초안 "가이드 · 읽는 쪽"(2026-12-10, 모비캣)의 숫자를 따른다. 부록은 아직 초안이라 숫자가 바뀌면 여기를 고친다.
+ * 프로그램 이름이 없는 이름만 쓴다. 모비캣·바이노트·베이직 스크립터 가이드가 같이 쓴다.
+ * ====================================================================== */
+:root {
+  /* 부록 9절: 확정된 tokens.css 가 오면 지운다 */
+  --doc-lead: 400 18px / 1.6 var(--font-body);
+  --doc-aside-width: 200px;
+}
+
+/* 위 줄: 사이트 이름 / 문서 이름 */
+.doc-name-sep {
+  color: var(--text-tertiary);
+}
+.doc-name {
+  font: var(--type-body);
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.doc-name:hover {
+  color: var(--text-primary);
+}
+@media (max-width: 599px) {
+  .is-guide .site-name,
+  .is-guide .doc-name-sep {
+    display: none;
+  }
+}
+
+/* 뼈대: 차례 240 + 본문 720 + 이 장에서 200 (1280 이상) */
+.is-guide .shell {
+  max-width: calc(var(--toc-width) + var(--doc-width) + var(--doc-aside-width) + var(--space-9) * 2 + var(--space-6) * 2);
+}
+.page-aside {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .has-aside .page-aside {
+    display: block;
+    flex: none;
+    width: var(--doc-aside-width);
+    align-self: flex-start;
+    position: sticky;
+    top: calc(var(--bar-control) + var(--space-9));
+    max-height: calc(100vh - var(--bar-control) - var(--space-9) * 2);
+    overflow-y: auto;
+  }
+}
+.page-aside-label {
+  margin: 0 0 var(--space-3);
+  font: var(--doc-caption);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.page-aside ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid var(--line-faint);
+}
+.page-aside a {
+  display: block;
+  margin-left: -2px;
+  padding: var(--space-2) var(--space-5);
+  border-left: 2px solid transparent;
+  font: var(--doc-small);
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+.page-aside a:hover {
+  color: var(--text-primary);
+}
+.page-aside a.current {
+  border-left-color: var(--accent);
+  color: var(--text-primary);
+}
+
+/* 왼쪽 장 차례: 묶음 이름 + 장 줄(36, 번호는 고정폭 숫자) */
+.toc .toc-links {
+  margin-bottom: var(--space-7);
+}
+.toc-chapters a {
+  min-height: 36px;
+  border-radius: var(--radius-control);
+}
+.toc-chapters a,
+.toc-links a {
+  font: var(--doc-small);
+}
+.toc-number {
+  flex: none;
+  min-width: 1.6em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-tertiary);
+}
+.is-guide .toc a.current {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.is-guide .toc a.current .toc-number {
+  color: var(--text-primary);
+}
+.is-guide .toc-label {
+  font: var(--doc-caption);
+  font-weight: 600;
+  margin-top: var(--space-2);
+}
+.is-guide .toc ul {
+  margin-bottom: var(--space-6);
+}
+
+/* 쪽 머리: 머리말 → 제목 → lead → 칩 */
+.doc-head {
+  margin-bottom: var(--space-9);
+}
+.doc-kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  font: var(--doc-small);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.doc-kicker .dot {
+  background: var(--accent);
+}
+.doc-head h1 {
+  text-wrap: balance;
+}
+.doc-number {
+  margin-right: var(--space-4);
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.content .doc-lead {
+  font: var(--doc-lead);
+  color: var(--text-secondary);
+  margin: 0 0 var(--space-5);
+}
+.doc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+}
+.doc-chips .chip {
+  height: 24px;
+  font: var(--doc-caption);
+  font-weight: 500;
+}
+.content h2,
+.content h3 {
+  text-wrap: balance;
+}
+.doc-body > h2:first-child {
+  margin-top: 0;
+}
+
+/* 줄바꿈: 한국어만 낱말 단위. 일본어·중국어는 기본 + 엄격한 금칙 */
+:root:lang(ko) .content {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+:root:lang(ja) .content,
+:root:lang(zh-TW) .content,
+:root:lang(zh-Hans) .content {
+  line-break: strict;
+}
+
+/* 본문 링크는 글 색 + 밑줄 (강조색 글자 금지) */
+.doc-body a {
+  text-decoration-line: underline;
+  text-decoration-color: var(--line-strong);
+}
+.doc-body a:hover {
+  text-decoration-color: var(--accent);
+}
+.doc-body strong {
+  font-weight: 600;
+}
+.doc-body pre {
+  margin: 0 0 var(--space-6);
+  padding: var(--space-5) var(--space-6);
+  overflow-x: auto;
+  border-radius: var(--radius-card);
+  background: var(--bg-panel);
+  box-shadow: var(--elevation-1);
+  font: var(--doc-small);
+  font-family: var(--font-mono);
+  line-height: 1.5;
+  word-break: normal;
+}
+.doc-body pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+.doc-body blockquote {
+  margin: 0 0 var(--space-6);
+  padding-left: var(--space-6);
+  border-left: 4px solid var(--line-strong);
+  color: var(--text-secondary);
+}
+
+/* 상자 넷: 쉽게 말하면 · 알아 두기 · 주의 · 안 되는 것. 이름표는 늘 글로 적는다(색만으로 가르지 않음) */
+.content aside.callout {
+  margin: 0 0 var(--space-6);
+  padding: var(--space-5) var(--space-6);
+  border-left: 4px solid var(--line-strong);
+}
+.callout-tip {
+  border-left-color: var(--accent) !important;
+}
+.callout-warning {
+  border-left-color: var(--state-stale) !important;
+}
+.callout-caution {
+  border-left-color: var(--state-error) !important;
+}
+.content .callout-label {
+  margin: 0 0 var(--space-2);
+  font: var(--doc-small);
+  font-weight: 600;
+}
+
+/* 단계 목록: 번호 동그라미 26 + 아래로 이음선 */
+.content ol.steps {
+  list-style: none;
+  padding: 0;
+  counter-reset: step;
+}
+.content ol.steps > li {
+  position: relative;
+  counter-increment: step;
+  padding: 0 0 var(--space-6) calc(26px + 14px);
+  margin: 0;
+}
+.content ol.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font: var(--doc-small);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.content ol.steps > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 30px;
+  bottom: 4px;
+  width: 2px;
+  background: var(--line-base);
+}
+.content ol.steps > li:last-child {
+  padding-bottom: 0;
+}
+.content ol.steps[start] {
+  counter-reset: step calc(attr(start type(<integer>), 1) - 1);
+}
+
+/* 표: 600 아래에서 줄마다 카드로 접는다(칸 넷 이하). 넷을 넘으면 옆으로 민다 */
+@media (max-width: 599px) {
+  .table-fold {
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .table-fold table,
+  .table-fold tbody,
+  .table-fold tr,
+  .table-fold td {
+    display: block;
+    width: 100%;
+  }
+  .table-fold thead {
+    display: none;
+  }
+  .table-fold tr {
+    margin-bottom: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-card);
+    background: var(--bg-panel);
+    box-shadow: var(--elevation-1);
+  }
+  .content .table-fold td {
+    padding: var(--space-2) 0;
+    border: 0;
+  }
+  .content .table-fold td:first-child {
+    font: var(--doc-body);
+    font-weight: 600;
+  }
+  .content .table-fold td:not(:first-child)[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font: var(--doc-caption);
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .content .table-fold td:empty {
+    display: none;
+  }
+}
+
+/* 대문: 하려는 일 고르기 카드 */
+.content .task-cards {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-5);
+  margin: 0 0 var(--space-6);
+}
+.content .task-cards > li {
+  margin: 0;
+}
+.task-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--bg-panel);
+  box-shadow: var(--elevation-1);
+}
+.task-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-decoration: none;
+}
+.task-card-title {
+  font: var(--doc-body);
+  font-weight: 600;
+}
+.task-card-main:hover .task-card-title {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+.task-card-line {
+  font: var(--doc-small);
+  color: var(--text-secondary);
+}
+.content .task-card-path {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  font: var(--doc-caption);
+}
+.content .task-card-path li {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.task-card-path li + li::before {
+  content: '→';
+  color: var(--text-tertiary);
+}
+.task-card-path a {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+.task-card-path a:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+.task-card-path .toc-number {
+  min-width: 0;
+  margin-right: var(--space-2);
+}
+
+/* 대문: 전체 차례(장마다 한 줄 요약) */
+.chapter-index h3 {
+  margin-top: var(--space-8);
+  font: var(--doc-small);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.content .chapter-index ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-radius: var(--radius-card);
+  background: var(--bg-panel);
+  box-shadow: var(--elevation-1);
+}
+.content .chapter-index li {
+  margin: 0;
+}
+.content .chapter-index li + li {
+  border-top: 1px solid var(--line-faint);
+}
+.chapter-index a {
+  display: grid;
+  grid-template-columns: 4.5em 1fr;
+  gap: 0 var(--space-5);
+  padding: var(--space-5) var(--space-6);
+  text-decoration: none;
+}
+.chapter-index a:hover {
+  background: var(--bg-hover);
+}
+.content .chapter-index li:first-child a {
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+.content .chapter-index li:last-child a {
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+}
+.chapter-index-number {
+  grid-row: span 2;
+  font: var(--doc-small);
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+}
+.chapter-index-title {
+  font-weight: 600;
+}
+.chapter-index-summary {
+  font: var(--doc-small);
+  color: var(--text-secondary);
+}
+
+/* 이전 / 다음: 카드 둘, 다음이 주 동작 */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+  margin: var(--space-9) 0 var(--space-8);
+}
+.pager a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 56px;
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--bg-panel);
+  box-shadow: var(--elevation-1);
+  text-decoration: none;
+}
+.pager a:hover {
+  background: var(--bg-hover);
+}
+.pager-next {
+  grid-column: 2;
+  text-align: right;
+  background: var(--accent-fill) !important;
+  color: var(--on-accent);
+}
+.pager-next:hover {
+  filter: brightness(1.06);
+}
+.pager-dir {
+  font: var(--doc-caption);
+  font-weight: 600;
+  opacity: 0.8;
+}
+.pager-title {
+  font: var(--doc-small);
+  font-weight: 600;
+}
+@media (max-width: 599px) {
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager-next {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+/* 아랫줄: 고지 · 기준 판 · 가져온 날 */
+.doc-foot {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line-faint);
+  font: var(--doc-caption);
+  color: var(--text-secondary);
+}
+.content .doc-foot p {
+  margin: 0 0 var(--space-2);
+}
+
+/* 인쇄: 본문만 */
+@media print {
+  .topbar,
+  .toc,
+  .toc-scrim,
+  .page-aside,
+  .pager,
+  .footer,
+  .skip-link {
+    display: none !important;
+  }
+  .shell {
+    display: block;
+    padding: 0;
+    max-width: none;
+  }
+  .content {
+    max-width: none;
+  }
+  .doc-body a::after {
+    content: '';
+  }
+}

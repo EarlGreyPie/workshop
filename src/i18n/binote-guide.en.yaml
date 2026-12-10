@@ -1,0 +1,119 @@
+# English wording for the BiNote guide pages. The Korean file (binote-guide.ko.yaml) is the original.
+# Keep the keys (the names before the colons) identical to the Korean file; only translate the quoted text.
+# Keep {...} placeholders. Claude keeps this file in step with the Korean one.
+
+
+대문:
+  제목: "BiNote Guide"
+  설명: "How to use BiNote, an MML score editor for Mabinogi Mobile: from opening it to putting a score into the game."
+  lead: "17 chapters, from opening BiNote to putting a score into the game. Pick what you want to do and we will line up the chapters to read."
+  고르기_제목: "What would you like to do?"
+  전체차례_제목: "All chapters"
+하려는일:
+  - 말: "I am new"
+    한줄: "From one score to playing it in the game"
+    순서: [quick-start, getting-started, screen-tour]
+  - 말: "I am making a score for the game"
+    한줄: "Game rules, entering notes, exporting"
+    순서: [game-rules, entering-notes, export-mml]
+  - 말: "I write with guitar tab"
+    한줄: "Entering and editing in tab"
+    순서: ["entering-notes#3", editing-notes]
+  - 말: "I transcribe from a recording"
+    한줄: "Original audio and video, tempo, volume"
+    순서: [reference, tempo-meter-markers, volume]
+  - 말: "I am bringing in MIDI or another editor's file"
+    한줄: "Importing and file formats"
+    순서: [import-midi, saving, export-mml]
+  - 말: "My score has too many characters"
+    한줄: "Fitting characters, merging chords, song checks"
+    순서: ["export-mml#3"]
+  - 말: "I use an iPad or phone"
+    한줄: "Touch, installing, saving"
+    순서: [ipad-phone, getting-started, saving]
+  - 말: "Something does not work"
+    한줄: "FAQ and reporting"
+    순서: [faq, report]
+묶음:
+  - 이름: "First steps"
+    장: [quick-start, getting-started, game-rules, screen-tour]
+  - 이름: "Writing scores"
+    장: [entering-notes, editing-notes, tempo-meter-markers, volume]
+  - 이름: "Import and export"
+    장: [reference, export-mml, import-midi, saving]
+  - 이름: "Settings and devices"
+    장: [settings, shortcuts, ipad-phone]
+  - 이름: "Help"
+    장: [faq, report]
+장:
+  quick-start:
+    lead: "Follow this chapter alone and you will have one score ready for the game."
+    요약: "New score · notes · listen · save · export"
+  getting-started:
+    lead: "Open BiNote in a browser with nothing to install, open a song and get sound ready."
+    요약: "Opening · start screen · opening files · paste MML@ · sound packs"
+  game-rules:
+    lead: "BiNote checks and exports against Mabinogi Mobile's limits. Learn those limits first."
+    요약: "Scores and tracks · characters · tempo · chord limits"
+  screen-tour:
+    lead: "Where the menus, playback, track panel and status bar are, and what they do."
+    요약: "Menus · playback · track panel · status bar · keyboard use"
+  entering-notes:
+    lead: "Notes go into the same song whether you use the piano roll, the MML editor, tab or MIDI keys."
+    요약: "Piano roll · MML editor · tab · MIDI keys"
+  editing-notes:
+    lead: "Move, stretch and change selected notes, and edit the whole song at once."
+    요약: "Selected notes · whole-song editing · undo"
+  tempo-meter-markers:
+    lead: "Add and edit tempo, meter and markers in the event rows above the roll."
+    요약: "Event rows · meter · tap tempo · tempo cleanup"
+  volume:
+    lead: "Shape the volume of new notes and of notes already in the song."
+    요약: "Input v · volume lane"
+  reference:
+    lead: "Play the original audio or video along with the score while you transcribe."
+    요약: "Original · background video · useful together"
+  export-mml:
+    lead: "Check and copy the MML to paste into the game. Cut overflowing characters here too."
+    요약: "Export window · tempo range · characters · merge chords · song checks"
+  import-midi:
+    lead: "Open a MIDI file and choose which player gets each part."
+    요약: "MIDI import window"
+  saving:
+    lead: "Songs are saved as .mme files. You can also save in 3MLE and Mabiicco formats."
+    요약: "Formats · where files go · autosave · new versions"
+  settings:
+    lead: "Set sound, screen, input, saving and Labs from ⚙ in the top bar."
+    요약: "Sound packs · playback · screen · input · saving · Labs · language · shortcuts"
+  shortcuts:
+    lead: "The list of BiNote's default keys. Switch to Mabiicco-compatible keys or change any key."
+    요약: "Default keys · Mabiicco-compatible"
+  ipad-phone:
+    lead: "Tips for using BiNote by touch."
+    요약: "Touch · pen · installing · saving"
+  faq:
+    lead: "Common questions and answers."
+    요약: "FAQ"
+  report:
+    lead: "Where and how to report a problem or a translation error."
+    요약: "Where to report · diagnostic info"
+틀:
+  문서이름: "BiNote Guide"
+  가이드처음: "Guide home"
+  소개로: "About BiNote"
+  차례: "Contents"
+  이장에서: "In this chapter"
+  장번호: "Chapter {번호}"
+  이전: "Previous"
+  다음: "Next"
+  대문으로: "Guide home"
+  읽는시간: "{분} min read"
+  기준판: "Based on {판}"
+  가져온날: "Imported {날}"
+  상자:
+    쉽게말하면: "In short"
+    알아두기: "Good to know"
+    주의: "Careful"
+    안되는것: "Not possible"
+  아랫줄: "An unofficial fan-made tool, not affiliated with Nexon or Mabinogi Mobile. Rights to game names, instrument names and sounds belong to Nexon."
+  원본: "Source"

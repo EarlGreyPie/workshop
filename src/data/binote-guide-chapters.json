@@ -1,0 +1,22 @@
+{
+  "_설명": "바이노트 가이드북의 장 번호(0부터) 순서대로 쪽 주소 이름. 다섯 언어가 같은 이름을 쓴다. 문구는 src/i18n/binote-guide.*.yaml 에 있다.",
+  "chapters": [
+    "quick-start",
+    "getting-started",
+    "game-rules",
+    "screen-tour",
+    "entering-notes",
+    "editing-notes",
+    "tempo-meter-markers",
+    "volume",
+    "reference",
+    "export-mml",
+    "import-midi",
+    "saving",
+    "settings",
+    "shortcuts",
+    "ipad-phone",
+    "faq",
+    "report"
+  ]
+}

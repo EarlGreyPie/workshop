@@ -1,0 +1,90 @@
+---
+/* 바이노트 가이드 대문: 무엇을 하러 오셨나요?(카드) + 전체 차례(장마다 한 줄 요약). 문구는 binote-guide.{언어}.yaml */
+import Base from '../../../../layouts/Base.astro';
+import { LANGS, type Lang } from '../../../../i18n/langs';
+import { chapterUrl, guideHome, guideNav, guideText, loadChapters, resolveStep, chapterNumber, fill } from '../../../../lib/binoteGuide';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const text = guideText(lang);
+const chapters = await loadChapters(lang);
+const langUrls = Object.fromEntries(LANGS.map((l) => [l, guideHome(l)])) as Record<Lang, string>;
+const first = chapters[0].entry.data;
+---
+<Base
+  lang={lang}
+  title={text.대문.제목}
+  description={text.대문.설명}
+  accent="binote"
+  surface="read"
+  langUrls={langUrls}
+  guideNav={guideNav(lang, chapters, null, `/binote/${lang}/`)}
+  docName={{ label: text.틀.문서이름, href: guideHome(lang) }}
+>
+  <header class="doc-head">
+    <p class="doc-kicker"><span class="dot dot-binote" aria-hidden="true"></span>{text.틀.문서이름}</p>
+    <h1>{text.대문.제목}</h1>
+    <p class="doc-lead">{text.대문.lead}</p>
+    <p class="doc-chips"><span class="chip">{fill(text.틀.기준판, { 판: first.version })}</span></p>
+  </header>
+
+  <h2 id="tasks">{text.대문.고르기_제목}</h2>
+  <ul class="task-cards">
+    {
+      text.하려는일.map((card) => {
+        const steps = card.순서.map((item) => resolveStep(lang, chapters, item));
+        return (
+          <li class="task-card">
+            <a class="task-card-main" href={steps[0].href}>
+              <span class="task-card-title">{card.말}</span>
+              <span class="task-card-line">{card.한줄}</span>
+            </a>
+            <ol class="task-card-path">
+              {steps.map((s) => (
+                <li>
+                  <a href={s.href}>
+                    <span class="toc-number">{s.number}</span>
+                    {s.section ? `${s.title} › ${s.section}` : s.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </li>
+        );
+      })
+    }
+  </ul>
+
+  <h2 id="contents">{text.대문.전체차례_제목}</h2>
+  {
+    text.묶음.map((g) => (
+      <section class="chapter-index">
+        <h3>{g.이름}</h3>
+        <ul>
+          {g.장.map((slug) => {
+            const c = chapters.find((x) => x.slug === slug)!;
+            return (
+              <li>
+                <a href={chapterUrl(lang, slug)}>
+                  <span class="chapter-index-number">{chapterNumber(lang, c)}</span>
+                  <span class="chapter-index-title">{c.entry.data.title}</span>
+                  <span class="chapter-index-summary">{text.장[slug].요약}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))
+  }
+
+  <footer class="doc-foot">
+    <p>{text.틀.아랫줄}</p>
+    <p>
+      {fill(text.틀.기준판, { 판: first.version })} · {fill(text.틀.가져온날, { 날: first.synced })}
+    </p>
+  </footer>
+</Base>

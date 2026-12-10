@@ -13,6 +13,8 @@
 | `/` | 기억된 언어, 없으면 브라우저 언어의 대문으로 보냄 |
 | `/{언어}/` | 대문 (ko, en, ja, zh-TW, zh-Hans) |
 | `/binote/{언어}/` | 바이노트 소개 (5개 언어). 앱은 `binote.pages.dev`에 그대로 두고 링크만 건다 |
+| `/binote/{언어}/guide/` | 바이노트 가이드북 대문(하려는 일 고르기 + 전체 차례) |
+| `/binote/{언어}/guide/{장}/` | 가이드북 한 장. 장 주소 이름은 `src/data/binote-guide-chapters.json` |
 | `/mobicat/ko/` | 모비캣 소개 (한국어). 설치 파일은 올리지 않고 배포 페이지로 잇는다 |
 | `/basic-scriptor/ko/` | 베이직 스크립터 "준비 중" |
 
@@ -25,6 +27,7 @@
 | `src/layouts/`, `src/styles/`, `src/components/` | 공통 틀 (위 줄, 왼쪽 차례, 아랫줄) | 바이노트 프로젝트 |
 | `src/pages/[lang]/`, `src/i18n/hub.ts`, `src/data/hero.json` | 대문 | 바이노트 프로젝트 |
 | `src/pages/binote/`, `src/i18n/binote.ts`, `public/binote/` | 바이노트 | 바이노트 프로젝트 |
+| `src/i18n/binote-guide.*.yaml`, `src/content/binote-guide/`, `scripts/sync-binote-guide.mjs` | 바이노트 가이드북 | 바이노트 프로젝트 |
 | `src/pages/mobicat/`, `public/mobicat/` | 모비캣 | 모비캣 프로젝트 |
 | `src/pages/basic-scriptor/` | 베이직 스크립터 | 베이직 스크립터가 공개될 때 |
 
@@ -44,9 +47,22 @@
 | --- | --- | --- |
 | HTML 가이드 | `public/{프로그램}/tour/` | 그대로 실린다 |
 | HTML 슬라이드 | `public/{프로그램}/decks/{이름}/index.html` | 그대로 실린다. PPT는 HTML로 바꿔 올린다 |
-| 글 가이드 | (2단계에서 `content/`에 마크다운으로) | 바이노트 가이드북은 공개 저장소의 릴리스 태그에서 가져온다 |
+| 글 가이드 | `src/content/{프로그램}-guide/` 에 마크다운으로 | 바이노트 가이드북은 공개 저장소에서 가져온다(아래) |
 
 파일 하나는 25MiB를 넘을 수 없다(Cloudflare Pages).
+
+## 바이노트 가이드북
+
+가이드 쪽의 말은 두 곳에만 있다.
+
+| 무엇 | 어디 | 고치는 법 |
+| --- | --- | --- |
+| 본문 | 바이노트 저장소 `docs/가이드북.md`(번역은 `docs/guide/*.md`) | 바이노트 저장소에서 고친 뒤 아래 가져오기 |
+| 그 밖의 모든 말(대문 카드, 차례 묶음, 장마다 한 줄 결론·요약, 이전·다음 같은 단추 글) | `src/i18n/binote-guide.ko.yaml` | 이 파일을 GitHub에서 연필 단추로 고쳐 커밋하면 다시 올라간다 |
+
+- 다른 언어 문구(`binote-guide.en.yaml` 등)는 한국어 파일을 따라 맞춘다. 열쇠가 어긋나거나 없는 장 이름을 적으면 만들기(`pnpm build`)가 멈추고 어디가 틀렸는지 알려 준다.
+- 가져오기: `pnpm sync:binote-guide -- --ref v1.1.0`(태그나 가지, 빼면 `beta`) 또는 `-- --dir ../BiNote`. 공개 저장소의 가이드북을 큰 제목마다 잘라 `src/content/binote-guide/{언어}/{장}.md` 로 넣는다. 자른 파일은 직접 고치지 않는다. 다섯 언어의 제목 수가 다르면 멈춘다.
+- 본문 모양: 번호 목록은 단계 목록, `> [!TIP]` · `[!NOTE]` · `[!WARNING]` · `[!CAUTION]` 은 쉽게 말하면 · 알아 두기 · 주의 · 안 되는 것 상자, 칸 넷 이하 표는 폰에서 카드로 접힌다(`src/lib/rehype-binote-guide.mjs`). 이 모양들은 `site.css` 의 "가이드 · 읽는 쪽 (공용)" 에 프로그램 이름 없이 있어 다른 프로그램 가이드도 쓴다.
 
 ## 공개 쪽 점검
 
