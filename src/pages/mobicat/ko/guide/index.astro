@@ -1,0 +1,67 @@
+---
+/*
+ * 모비캣 가이드북 대문: 하려는 일 고르기 + 전체 차례. 문구는 src/mobicat-guide/text.mjs 에서 고친다.
+ */
+import GuideLayout from '../../../../mobicat-guide/GuideLayout.astro';
+import { loadGuide } from '../../../../mobicat-guide/chapters';
+import { PATHS, TEXT } from '../../../../mobicat-guide/text.mjs';
+
+const guide = await loadGuide();
+const bySlug = new Map(guide.chapters.map((c) => [c.slug, c]));
+const label = (slug: string) => {
+  const c = bySlug.get(slug);
+  return c ? [c.num && c.num !== '★' ? c.num : '', c.name].filter(Boolean).join(' ') : '';
+};
+const paths = PATHS.map((p) => ({ ...p, chapters: p.chapters.filter((s) => bySlug.has(s)) })).filter((p) => p.chapters.length > 0);
+---
+<GuideLayout title={TEXT.guideName} description={TEXT.description} groups={guide.groups} url={Astro.url.pathname}>
+  <header class="g-head">
+    <p class="g-kicker">{TEXT.homeKicker}</p>
+    <h1>{TEXT.homeTitle}</h1>
+    <p class="g-lead">{TEXT.homeLead}</p>
+    <p class="g-meta">
+      {guide.baseVersion && <span class="chip">{guide.baseVersion}</span>}
+      {guide.copiedOn && <span class="chip">{guide.copiedOn}</span>}
+    </p>
+  </header>
+
+  <h2 id="paths" class="g-plain">{TEXT.pathsTitle}</h2>
+  <ul class="g-paths">
+    {
+      paths.map((p) => (
+        <li>
+          <a class="g-path" href={bySlug.get(p.chapters[0])!.href}>
+            <b>{p.title}</b>
+            <span>{p.line}</span>
+            <em>{p.chapters.map(label).join(' → ')}</em>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 id="all">{TEXT.allTitle}</h2>
+  {
+    guide.groups.map((g) => (
+      <>
+        <h3 class="g-all-group">{g.name}</h3>
+        <ul class="g-all">
+          {g.chapters.map((c) => (
+            <li>
+              <a href={c.href}>
+                <i>{c.num}</i>
+                <b>{c.name}</b>
+                <span>{c.summary}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))
+  }
+
+  <div class="g-box g-box-note g-home-note" role="note">
+    <p class="g-box-label">{TEXT.homeNoteTitle}</p>
+    <p>{TEXT.homeNote}</p>
+  </div>
+</GuideLayout>
