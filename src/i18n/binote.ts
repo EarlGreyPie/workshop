@@ -67,6 +67,7 @@ export const BINOTE_TEXT: Record<Lang, BinoteText> = {
     },
     beforeStart: [
       '<strong>사운드팩</strong>: 악보 편집은 사운드팩 없이도 됩니다. 소리를 들으려면 마비노기 사운드팩(.dls)을 따로 구해 앱에 올려 주세요. 사운드팩은 넥슨 자산이라 바이노트에 들어 있지 않고, 이 사이트에서도 배포하지 않습니다.',
+      `<strong>기본 소리 BINOTE BASIC</strong>: 사운드팩이 없을 때 쓰는 무료 기본 소리입니다(게임 소리 아님, 앱 안에서는 베타 버전부터). 3MLE 등 다른 프로그램에서 쓸 수 있게 ${a(BINOTE.basicSound.dls, 'DLS판')}과 ${a(BINOTE.basicSound.sf3, 'sf3판')}도 따로 받을 수 있습니다. ${a(BINOTE.basicSound.license, 'CC BY 4.0')}이라 출처만 적으면 자유롭게 쓸 수 있습니다(피아노 Salamander Grand Piano · Alexander Holm · CC BY 3.0, 기타 Martin HD28 · Jeff Learman · CC0, 나머지 EarlGreyPie).`,
       '<strong>저장</strong>: 곡·사운드팩 파일을 서버에 올리지 않습니다. 이 기기의 브라우저 안에만 저장됩니다. 앱에 분석·광고 스크립트를 넣지 않았습니다. 브라우저 정리로 지워질 수 있으니 오래 둘 곡은 프로젝트(.mme) 파일로 저장해 두세요.',
       `<strong>번역</strong>: 한국어 외 번역은 사람이 다 검수하지 못했습니다. 틀리거나 어색한 문구는 ${a(BINOTE.issues, '이슈')}의 "번역 신고"로 알려 주세요.`,
     ],
@@ -129,6 +130,7 @@ export const BINOTE_TEXT: Record<Lang, BinoteText> = {
     },
     beforeStart: [
       '<strong>Soundpack</strong>: You can edit scores without a soundpack. To hear sound, get a Mabinogi soundpack (.dls) yourself and load it in the app. Soundpacks are Nexon assets, so BiNote does not include them and this site does not distribute them.',
+      `<strong>Basic sound BINOTE BASIC</strong>: a free basic sound used when you have no soundpack (not the game's sound; in the app from the beta version on). For 3MLE and other programs you can also download the ${a(BINOTE.basicSound.dls, 'DLS file')} and the ${a(BINOTE.basicSound.sf3, 'sf3 file')}. It is ${a(BINOTE.basicSound.license, 'CC BY 4.0')}: free to use with credit (piano Salamander Grand Piano · Alexander Holm · CC BY 3.0, guitar Martin HD28 · Jeff Learman · CC0, the rest EarlGreyPie).`,
       '<strong>Storage</strong>: Songs and soundpack files are not uploaded to any server. They stay in the browser on your device. The app has no analytics or ad scripts. Browser cleanup can delete them, so save songs you want to keep as a project (.mme) file.',
       `<strong>Translation</strong>: Translations other than Korean are not fully reviewed by people. Please report wrong or awkward text with "Translation report" in the ${a(BINOTE.issues, 'issues')}.`,
     ],
@@ -191,6 +193,7 @@ export const BINOTE_TEXT: Record<Lang, BinoteText> = {
     },
     beforeStart: [
       '<strong>サウンドパック</strong>: 楽譜の編集はサウンドパックがなくてもできます。音を聴くには、マビノギのサウンドパック(.dls)をご自身で用意してアプリに読み込んでください。サウンドパックはネクソンの資産のため、BiNoteには含まれておらず、このサイトでも配布していません。',
+      `<strong>基本の音 BINOTE BASIC</strong>: サウンドパックがないときに使う無料の基本の音です（ゲームの音ではありません。アプリ内ではベータ版から）。3MLE などほかのプログラム用に ${a(BINOTE.basicSound.dls, 'DLS 版')}と ${a(BINOTE.basicSound.sf3, 'sf3 版')}も別にダウンロードできます。${a(BINOTE.basicSound.license, 'CC BY 4.0')} なので、出典を書けば自由に使えます（ピアノ Salamander Grand Piano・Alexander Holm・CC BY 3.0、ギター Martin HD28・Jeff Learman・CC0、ほかは EarlGreyPie）。`,
       '<strong>保存</strong>: 曲やサウンドパックのファイルをサーバーに送信しません。お使いの端末のブラウザ内にのみ保存されます。アプリに解析・広告スクリプトは入っていません。ブラウザのデータ削除で消えることがあるため、長く残したい曲はプロジェクト(.mme)ファイルとして保存してください。',
       `<strong>翻訳</strong>: 韓国語以外の翻訳は、人がすべてを確認できていません。誤りや不自然な表現は、${a(BINOTE.issues, 'Issue')}の「翻訳の報告」からお知らせください。`,
     ],
@@ -253,6 +256,7 @@ export const BINOTE_TEXT: Record<Lang, BinoteText> = {
     },
     beforeStart: [
       '<strong>音色包</strong>：沒有音色包也能編輯樂譜。若要聽到聲音，請自行取得瑪奇的音色包（.dls）並在應用程式中載入。音色包屬於 Nexon 的資產，BiNote 不附帶，本網站也不散布。',
+      `<strong>基本音色 BINOTE BASIC</strong>：沒有音色包時使用的免費基本音色（不是遊戲的聲音；app 內從測試版起提供）。也可另外下載 ${a(BINOTE.basicSound.dls, 'DLS 版')}與 ${a(BINOTE.basicSound.sf3, 'sf3 版')}，在 3MLE 等其他程式中使用。授權為 ${a(BINOTE.basicSound.license, 'CC BY 4.0')}，註明出處即可自由使用（鋼琴 Salamander Grand Piano・Alexander Holm・CC BY 3.0，吉他 Martin HD28・Jeff Learman・CC0，其餘 EarlGreyPie）。`,
       '<strong>儲存位置</strong>：樂曲與音色包檔案不會上傳到任何伺服器，只會保留在你裝置上的瀏覽器中。應用程式沒有分析或廣告腳本。瀏覽器清理資料時可能會刪除它們，想保留的樂曲請儲存為專案（.mme）檔案。',
       `<strong>翻譯</strong>：韓文以外的翻譯尚未完全經過人工檢查。若發現錯誤或不自然的文字，請在 ${a(BINOTE.issues, 'issues')} 中用「翻譯回報」告訴我們。`,
     ],
@@ -315,6 +319,7 @@ export const BINOTE_TEXT: Record<Lang, BinoteText> = {
     },
     beforeStart: [
       '<strong>音色包</strong>：没有音色包也可以编辑乐谱。要听到声音，请自行获取玛奇的音色包（.dls）并在应用中加载。音色包属于 Nexon 的资产，BiNote 不包含，本网站也不分发。',
+      `<strong>基本音色 BINOTE BASIC</strong>：没有音色包时使用的免费基本音色（不是游戏的声音；app 内从测试版起提供）。也可另外下载 ${a(BINOTE.basicSound.dls, 'DLS 版')}和 ${a(BINOTE.basicSound.sf3, 'sf3 版')}，在 3MLE 等其他程序中使用。许可为 ${a(BINOTE.basicSound.license, 'CC BY 4.0')}，注明出处即可自由使用（钢琴 Salamander Grand Piano・Alexander Holm・CC BY 3.0，吉他 Martin HD28・Jeff Learman・CC0，其余 EarlGreyPie）。`,
       '<strong>存储位置</strong>：乐曲和音色包文件不会上传到任何服务器，只保存在你设备上的浏览器中。应用没有统计或广告脚本。浏览器清理数据时可能会删除它们，想保留的乐曲请保存为项目（.mme）文件。',
       `<strong>翻译</strong>：韩语以外的翻译尚未完全经过人工检查。如发现错误或不自然的文字，请在 ${a(BINOTE.issues, 'issues')} 中用“翻译反馈”告诉我们。`,
     ],

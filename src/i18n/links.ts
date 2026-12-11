@@ -29,4 +29,13 @@ export const BINOTE = {
     'zh-TW': `${BINOTE_REPO}/blob/main/docs/guide/zh-TW.md`,
     'zh-Hans': `${BINOTE_REPO}/blob/main/docs/guide/zh-Hans.md`,
   } satisfies Record<Lang, string>,
+  /**
+   * 기본 소리 BINOTE BASIC (CC BY 4.0). 파일은 바이노트 사이트의 sounds/에만 두고 여기서는 링크만 건다.
+   * 1.1 베타에만 있어 지금은 베타 주소. 1.1.0이 정식에 나가면 https://binote.pages.dev/sounds/ 로 바꾼다.
+   */
+  basicSound: {
+    dls: 'https://beta.binote.pages.dev/sounds/binote-basic.dls',
+    sf3: 'https://beta.binote.pages.dev/sounds/binote-basic.sf3',
+    license: 'https://beta.binote.pages.dev/sounds/LICENSE.txt',
+  },
 };
